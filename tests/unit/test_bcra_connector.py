@@ -183,6 +183,47 @@ class TestBCRAConnector:
         assert dv.detalle[1].fecha == date(2024, 3, 5)
         assert dv.detalle[1].valor == 100.0
 
+    @pytest.mark.parametrize(
+        "count,offset,points,expected",
+        [
+            (25, 0, 10, True),  # first page
+            (25, 10, 10, True),  # a middle page
+            (25, 20, 5, False),  # the last page
+            (20, 10, 10, False),  # the last page, full
+            (5, 0, 5, False),  # the whole range in one page
+            (0, 30, 0, False),  # past the end: an empty group and count 0
+        ],
+    )
+    @patch("bcra_connector.bcra_connector.requests.Session.get")
+    def test_monetarias_series_has_more_counts_points(
+        self,
+        mock_get: Mock,
+        mock_api_response: Callable[[Dict[str, Any], int], Mock],
+        connector: BCRAConnector,
+        count: int,
+        offset: int,
+        points: int,
+        expected: bool,
+    ) -> None:
+        """`count` and `offset` are data points; the page holds one group (#185)."""
+        detalle = [{"fecha": "2024-03-04", "valor": 1.0}] * points
+        mock_get.return_value = mock_api_response(
+            {
+                "status": 200,
+                "metadata": {
+                    "resultset": {"count": count, "offset": offset, "limit": 10}
+                },
+                "results": [{"idVariable": 1, "detalle": detalle}],
+            },
+            200,
+        )
+
+        page = connector.monetarias.series(1, limit=10, offset=offset)
+
+        assert len(page) == 1
+        assert page.has_more is expected
+        assert page.received == points
+
     def test_monetarias_series_invalid_dates_v3(self, connector: BCRAConnector) -> None:
         """Test handling of invalid date ranges (v4.0)."""
         with pytest.raises(

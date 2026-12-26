@@ -76,7 +76,7 @@ To fetch historical data for a specific variable:
        for detalle in result.detalle[:5]:  # The API returns newest first
            print(f"{detalle.fecha}: {detalle.valor}")
 
-   print(f"{len(response)} of {response.count} available")
+   print(f"{response.received} of {response.count} available")
 
 This returns a :class:`~bcra_connector.Page` of `DatosVariable` results, each with a
 `detalle` list of `DetalleMonetaria` data points.
@@ -317,6 +317,23 @@ page: the helpers that walk the whole range (``monetarias.list()``,
 ``monetarias.history()``, ``cambiarias.evolution()``) already return every row, so for
 them ``has_more`` is ``False``. When an endpoint reports nothing usable, ``count`` is
 ``None`` and ``has_more`` is ``False``.
+
+In ``monetarias.series()`` a row is not one result: ``count`` and ``offset`` are data
+points, while the page holds groups of them, so ``len(page)`` is usually 1. There
+``page.received`` is the number of data points the page brought (elsewhere it is
+``None``), and it is what to advance by:
+
+.. code-block:: python
+
+   offset = 0
+   while True:
+       page = connector.monetarias.series(1, desde="1996-01-01", limit=3000, offset=offset)
+       for group in page:
+           for point in group.detalle:
+               ...
+       if not page.has_more:
+           break
+       offset += page.received
 
 Error Handling
 --------------

@@ -188,12 +188,18 @@ class Page(Generic[T]):
     is not always the length of this page: helpers that page through the whole
     range return every row with the total alongside. It is ``None`` when the
     endpoint reports nothing usable.
+
+    ``received`` is how many results this page brought, in the unit of ``count``.
+    It is only set where a row is not one result, as in ``monetarias.series()``,
+    whose rows are groups of data points; ``None`` means ``len(page)``. It is not
+    part of ``==`` nor of :meth:`to_dict`.
     """
 
     results: List[T] = field(default_factory=list)
     count: Optional[int] = None
     offset: int = 0
     limit: Optional[int] = None
+    received: Optional[int] = None
 
     @property
     def has_more(self) -> bool:
@@ -204,7 +210,8 @@ class Page(Generic[T]):
         """
         if self.count is None:
             return False
-        return self.offset + len(self.results) < self.count
+        received = len(self.results) if self.received is None else self.received
+        return self.offset + received < self.count
 
     def __len__(self) -> int:
         return len(self.results)
