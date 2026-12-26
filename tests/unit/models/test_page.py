@@ -70,6 +70,19 @@ class TestMetadata:
         page = Page(ROWS[:1] * rows, count=count, offset=offset)
         assert page.has_more is expected
 
+    @pytest.mark.parametrize("received,expected", [(2, True), (3, False), (0, True)])
+    def test_has_more_when_a_row_is_not_a_result(
+        self, received: int, expected: bool
+    ) -> None:
+        page = Page(ROWS[:1], count=10, offset=7, received=received)
+        assert page.has_more is expected
+
+    def test_received_stays_out_of_equality_and_to_dict(self) -> None:
+        page = Page(ROWS, count=3, received=9)
+        assert page == Page(ROWS, count=3)
+        assert page == ROWS
+        assert "received" not in page.to_dict()
+
 
 class TestConversions:
     def test_to_dict_uses_the_rows_own_to_dict(self) -> None:

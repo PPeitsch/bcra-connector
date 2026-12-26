@@ -94,8 +94,9 @@ class MonetariasClient(DomainClient):
         :return: A Page of DatosVariable objects, each with its ``detalle`` data points.
             Careful with the page's metadata on this endpoint: ``count`` is the number
             of *data points* the API reports, while the page holds *groups* of them, so
-            ``len(page)`` and ``count`` are not in the same unit. ``has_more`` still
-            answers what it should — whether data is left past this page.
+            ``len(page)`` and ``count`` are not in the same unit. ``received`` is the
+            number of data points in this page: ``has_more`` is computed with it, and
+            the next page starts at ``page.offset + page.received``.
         :raises ValueError: If a date is not ISO 8601, the range is invalid, or
             limit/offset are out of bounds.
         :raises TypeError: If a date is of an unsupported type.
@@ -142,12 +143,12 @@ class MonetariasClient(DomainClient):
             )
             if not isinstance(raw_api_data.get("results"), list):
                 raise ValueError("Missing or invalid 'results' in the response")
+            groups = [DatosVariable.from_dict(item) for item in raw_api_data["results"]]
+            # The API counts data points, not the groups they come in
+            total_points = sum(len(group.detalle) for group in groups)
             page: Page[DatosVariable] = Page(
-                [DatosVariable.from_dict(item) for item in raw_api_data["results"]],
-                **resultset(raw_api_data),
+                groups, received=total_points, **resultset(raw_api_data)
             )
-            # Count total data points across all results
-            total_points = sum(len(r.detalle) for r in page)
             self.logger.info(
                 f"Successfully fetched and parsed {total_points} data points "
                 f"(total available: {page.count}) for variable {id_variable} (v4.0)"

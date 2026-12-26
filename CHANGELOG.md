@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **`Page.has_more` is `False` on the last page of `monetarias.series()`.** It compared
+  `count` and `offset`, which are data points there, with the number of groups in the
+  page (one), so it stayed `True` with nothing left to fetch. The page now carries
+  `received`, the data points it brought, and the next one starts at
+  `page.offset + page.received`. `received` is a trailing field, `None` where a row is
+  one result; `len(page)`, iteration, `==` and `to_dict()` don't change (#185).
+
 ## [1.2.0] - 2026-09-28
 
 ### Added
