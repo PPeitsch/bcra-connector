@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-26
+
 ### Fixed
 - **`Page.has_more` is `False` on the last page of `monetarias.series()`.** It compared
   `count` and `offset`, which are data points there, with the number of groups in the
@@ -843,6 +845,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Installation guide
 
 
+[1.2.1]: https://github.com/PPeitsch/bcra-connector/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/PPeitsch/bcra-connector/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/PPeitsch/bcra-connector/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/PPeitsch/bcra-connector/compare/v1.0.0...v1.0.1
