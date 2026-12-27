@@ -8,6 +8,7 @@ It includes modules for retrieving:
 - Exchange Statistics (Estadísticas Cambiarias)
 - Central de Deudores (Debtor Registry)
 - Régimen de Transparencia (what each bank offers)
+- Sector Externo (the foreign exchange market, by month)
 """
 
 import logging
@@ -36,6 +37,13 @@ from .models import DateLike, Metadata, Page, Resultset, to_dataframe
 # Import from principales_variables
 from .principales_variables import DatosVariable, DetalleMonetaria, PrincipalesVariables
 from .rate_limiter import RateLimitConfig
+from .sector_externo import (
+    ConceptoCambiario,
+    ConceptoInfo,
+    EvolucionCambiaria,
+    PeriodLike,
+    Sector,
+)
 from .timeout_config import TimeoutConfig
 from .transparencia import (
     CajaAhorro,
@@ -94,4 +102,10 @@ __all__ = [
     "PrestamoPersonal",
     "PrestamoPrendario",
     "TarjetaCredito",
+    # Sector Externo
+    "ConceptoCambiario",
+    "ConceptoInfo",
+    "EvolucionCambiaria",
+    "PeriodLike",
+    "Sector",
 ]

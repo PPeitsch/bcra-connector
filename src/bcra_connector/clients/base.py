@@ -69,6 +69,23 @@ class DomainClient:
             self.logger.exception(f"Unexpected error fetching {what}: {e}")
             raise BCRAApiError(f"Error fetching {what}: {e}") from e
 
+    def _payload(
+        self,
+        endpoint: str,
+        parser: Callable[[Dict[str, Any]], T],
+        what: str,
+    ) -> T:
+        """GET an endpoint that has no ``results``: ``parser`` reads the whole body."""
+        try:
+            return parser(self._http.request(endpoint))
+        except BCRAApiError:
+            raise
+        except (KeyError, TypeError, ValueError) as e:
+            raise BCRAApiError(f"Unexpected response format for {what}: {e}") from e
+        except Exception as e:
+            self.logger.exception(f"Unexpected error fetching {what}: {e}")
+            raise BCRAApiError(f"Error fetching {what}: {e}") from e
+
 
 def identificacion(value: str) -> str:
     """Normalize and validate a CUIT/CUIL/CDI, accepting the dashed form."""
