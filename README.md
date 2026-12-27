@@ -1,73 +1,91 @@
-# BCRA API Connector
+# bcra-connector
 
-[![PyPI version](https://badge.fury.io/py/bcra-connector.svg)](https://badge.fury.io/py/bcra-connector)
-[![Python Versions](https://img.shields.io/pypi/pyversions/bcra-connector.svg)](https://pypi.org/project/bcra-connector/)
-[![Documentation Status](https://readthedocs.org/projects/bcra-connector/badge/?version=latest)](https://bcra-connector.readthedocs.io/en/latest/?badge=latest)
-[![Coverage](https://codecov.io/gh/PPeitsch/bcra-connector/branch/main/graph/badge.svg)](https://codecov.io/gh/PPeitsch/bcra-connector)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://github.com/PPeitsch/bcra-connector/workflows/Test%20and%20Publish/badge.svg)](https://github.com/PPeitsch/bcra-connector/actions/workflows/test-and-publish.yaml)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](.github/CODE_OF_CONDUCT.md)
+[![PyPI version](https://img.shields.io/pypi/v/bcra-connector.svg)](https://pypi.org/project/bcra-connector/)
+[![Python versions](https://img.shields.io/pypi/pyversions/bcra-connector.svg)](https://pypi.org/project/bcra-connector/)
+[![Tests](https://github.com/PPeitsch/bcra-connector/actions/workflows/test-and-publish.yaml/badge.svg)](https://github.com/PPeitsch/bcra-connector/actions/workflows/test-and-publish.yaml)
+[![Documentation](https://readthedocs.org/projects/bcra-connector/badge/?version=latest)](https://bcra-connector.readthedocs.io/)
 
-A Python connector for the BCRA (Banco Central de la República Argentina) APIs, covering Principal Variables/Monetary Statistics, Cheques, Exchange Rate Statistics, and Central de Deudores (Debtor Registry).
+**English** | [Español](https://github.com/PPeitsch/bcra-connector/blob/main/README.es.md)
 
-## Features
-
-- **Comprehensive Data Access**: Fetch Principal Variables, Monetary Statistics, Checks information, Exchange Rates, and Debtor Registry data.
-- **Central de Deudores**: Query current and historical debts and rejected checks by CUIT/CUIL. Current debts carry what explains each classification: normal since, days in arrears, refinancings and legal situation (concurso, quiebra).
-- **DataFrame Support**: Convert API responses to pandas DataFrames with `to_dataframe()` methods.
-- **Historical Data**: Easily retrieve and analyze historical time series for any variable.
-- **Robustness**: Built-in retries with exponential backoff that honour `Retry-After` on 429/503, a client-side rate limiter, and typed exceptions (`BCRANotFoundError`, `BCRARateLimitError`, `BCRAServerError`).
-- **Privacy**: CUIT/CUIL numbers are masked (`30********2`) in the connector's logs and in the messages of the exceptions it raises, so they are safe to log or send to an error tracker.
-- **Developer Friendly**:
-  - Full **Type Hinting** for better IDE support.
-  - Bilingual context (Spanish API / English Wrapper).
-  - Detailed debug logging.
-- **Configurable**: Options for SSL verification (or a CA bundle), retries, rate limiting, timeouts and a custom `requests.Session`.
-
-## Documentation
-
-Full documentation, including installation instructions, usage examples, and API reference, is available at:
-- [Read the Docs Documentation](https://bcra-connector.readthedocs.io/)
-- [Quick Start Guide](https://bcra-connector.readthedocs.io/en/latest/usage.html)
-- [API Reference](https://bcra-connector.readthedocs.io/en/latest/api_reference.html)
-
-## Installation
+Python client for the public APIs of Argentina's Central Bank (BCRA): exchange rates, monetary
+series, the Central de Deudores (debtor registry) and reported cheques. No token or sign-up needed.
 
 ```bash
 pip install bcra-connector
-
-# With pandas support for DataFrame conversion
-pip install "bcra-connector[pandas]"
 ```
-
-For detailed installation instructions and requirements, see our [Installation Guide](https://bcra-connector.readthedocs.io/en/latest/installation.html).
-
-## Quick Start
-
-Get up and running in seconds:
 
 ```python
 from bcra_connector import BCRAConnector
 
-connector = BCRAConnector()
+bcra = BCRAConnector()
 
-# 1. Catalog of monetary series, with each one's latest value
-variables = connector.monetarias.list()
-print(f"Found {len(variables)} series")
+# Official exchange rate, pesos per dollar
+print(bcra.cambiarias.pair("USD", "ARS", days=7)[-1])
+# {'fecha': datetime.date(2026, 12, 24), 'tasa': 1630.0}
 
-# 2. Latest value of a series, by ID (1 = Reservas internacionales)
-latest = connector.monetarias.latest(1)
-print(f"Reserves: {latest.valor} on {latest.fecha}")
-
-# 3. Last 30 days of a series, by name (newest first, as the API returns it)
-history = connector.monetarias.history("Reservas internacionales", days=30)
-for point in history[:5]:
-    print(point.fecha, point.valor)
-
-# 4. Official exchange rate: pesos per dollar
-usd_ars = connector.cambiarias.pair("USD", "ARS", days=7)
-print(f"USD/ARS on {usd_ars[-1]['fecha']}: {usd_ars[-1]['tasa']}")
+# International reserves, in millions of dollars
+print(bcra.monetarias.history("Reservas internacionales", days=30)[0])
+# DetalleMonetaria(fecha=datetime.date(2026, 12, 22), valor=52115.0)
 ```
+
+## What you can query
+
+| BCRA API | Client | For example |
+|---|---|---|
+| Estadísticas Monetarias v4.0 | `bcra.monetarias` | reserves, inflation, interest rates, monetary base: over 4,000 series |
+| Estadísticas Cambiarias v1.0 | `bcra.cambiarias` | official exchange rates, by date, currency or pair |
+| Central de Deudores v1.0 | `bcra.deudores` | debts, 24-month history and rejected cheques of a CUIT/CUIL |
+| Cheques Denunciados v1.0 | `bcra.cheques` | whether a cheque was reported as lost, stolen or altered |
+
+## Examples
+
+**Debts of a CUIT in the Central de Deudores**, by bank and with their classification (1 is normal, 5 is
+irrecoverable):
+
+```python
+deudor = bcra.deudores.debts("30-12345678-1")  # dashes are optional
+
+print(deudor.denominacion)
+for deuda in deudor.periodos[0].entidades:
+    print(deuda.entidad, deuda.situacion, deuda.monto)  # thousands of pesos
+
+# BCRANotFoundError if the CUIT has none
+cheques = bcra.deudores.rejected_checks("30-12345678-1")
+```
+
+**A whole series as a pandas DataFrame** (`pip install "bcra-connector[pandas]"`):
+
+```python
+df = bcra.monetarias.history("Reservas internacionales", days=30).to_dataframe()
+#         fecha    valor
+# 0  2026-12-22  52115.0
+# 1  2026-12-21  52131.0
+```
+
+**Has a cheque been reported?**
+
+```python
+bcra.cheques.is_reported("BANCO DE LA NACION ARGENTINA", 12345678)  # True or False
+```
+
+More in the [usage guide](https://bcra-connector.readthedocs.io/en/latest/usage.html) and in [`examples/`](https://github.com/PPeitsch/bcra-connector/tree/main/examples).
+
+## Why not call the API directly
+
+- **It holds up against the real API.** Retries with exponential backoff that honour `Retry-After`,
+  a rate limiter, configurable timeouts, and typed exceptions (`BCRANotFoundError`,
+  `BCRARateLimitError`, `BCRAServerError`).
+- **Typed responses.** Dataclasses instead of nested dicts, dates as `datetime.date`, and full type
+  hints.
+- **Personal data stays out of your logs.** CUIT/CUIL numbers are masked (`30********2`) in the
+  connector's logs and in the messages of its exceptions.
+- **It explains each debt.** Normal since, days in arrears, refinancings and legal situation
+  (concurso, quiebra), when the API reports them.
+- **Configurable.** Your own `requests.Session`, a CA bundle, responses in English or Spanish.
+
+## Documentation
+
+[Installation](https://bcra-connector.readthedocs.io/en/latest/installation.html) · [Usage](https://bcra-connector.readthedocs.io/en/latest/usage.html) · [Configuration](https://bcra-connector.readthedocs.io/en/latest/configuration.html) · [API reference](https://bcra-connector.readthedocs.io/en/latest/api_reference.html) · [Changelog](https://github.com/PPeitsch/bcra-connector/blob/main/CHANGELOG.md)
 
 ## Rate Limits
 
@@ -87,22 +105,11 @@ change the limit (`rate_limit=`) or the cap (`max_retry_after=`).
 
 ## Contributing
 
-Contributions are welcome! Please read our:
-- [Contributing Guidelines](.github/CONTRIBUTING.md)
-- [Code of Conduct](.github/CODE_OF_CONDUCT.md)
-
-## Security
-
-For vulnerability reports, please review our [Security Policy](.github/SECURITY.md).
-
-## Change Log
-
-See [CHANGELOG.md](CHANGELOG.md) for a list of changes and version updates.
+Contributions are welcome: see the [guidelines](https://github.com/PPeitsch/bcra-connector/blob/main/.github/CONTRIBUTING.md) and the
+[code of conduct](https://github.com/PPeitsch/bcra-connector/blob/main/.github/CODE_OF_CONDUCT.md). To report a vulnerability, see the
+[security policy](https://github.com/PPeitsch/bcra-connector/blob/main/.github/SECURITY.md).
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Disclaimer
-
-This project is not officially affiliated with or endorsed by the Banco Central de la República Argentina. Use at your own risk.
+[MIT](https://github.com/PPeitsch/bcra-connector/blob/main/LICENSE). This project is not affiliated with or endorsed by the Banco Central de la República
+Argentina.
