@@ -3,7 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/bcra-connector.svg)](https://pypi.org/project/bcra-connector/)
 [![Python versions](https://img.shields.io/pypi/pyversions/bcra-connector.svg)](https://pypi.org/project/bcra-connector/)
 [![Tests](https://github.com/PPeitsch/bcra-connector/actions/workflows/test-and-publish.yaml/badge.svg)](https://github.com/PPeitsch/bcra-connector/actions/workflows/test-and-publish.yaml)
-[![Documentation](https://readthedocs.org/projects/bcra-connector/badge/?version=latest)](https://bcra-connector.readthedocs.io/)
+[![Documentation](https://readthedocs.org/projects/bcra-connector/badge/?version=latest)](https://bcra-connector.readthedocs.io/es/latest/)
 
 [English](https://github.com/PPeitsch/bcra-connector/blob/main/README.md) | **Español**
 
@@ -77,7 +77,7 @@ for pf in bcra.transparencia.time_deposits():
 bcra.cheques.is_reported("BANCO DE LA NACION ARGENTINA", 12345678)  # True o False
 ```
 
-Hay más en la [guía de uso](https://bcra-connector.readthedocs.io/en/latest/usage.html) (en inglés) y en [`examples/`](https://github.com/PPeitsch/bcra-connector/tree/main/examples).
+Hay más en la [guía de uso](https://bcra-connector.readthedocs.io/es/latest/usage.html) y en [`examples/`](https://github.com/PPeitsch/bcra-connector/tree/main/examples).
 
 ## Por qué no llamar a la API directamente
 
@@ -98,7 +98,7 @@ El BCRA no publica un límite, pero lo aplica: la Central de Deudores respondió
 unas 5 consultas por segundo. El conector se limita solo a **2 por segundo**, un valor prudente y no
 oficial, y ante un 429 o un 503 espera lo que pide `Retry-After` (hasta 30 segundos). El límite es de
 cada instancia: si varios procesos comparten la API, repartirlo le toca a tu aplicación. Se cambia con
-`rate_limit=` ([configuración](https://bcra-connector.readthedocs.io/en/latest/configuration.html)).
+`rate_limit=` ([configuración](https://bcra-connector.readthedocs.io/es/latest/configuration.html)).
 
 ## Contribuir
 
