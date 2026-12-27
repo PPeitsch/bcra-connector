@@ -142,7 +142,7 @@ Rate Limiting
 
 The connector throttles its own requests on the client side. The BCRA doesn't publish
 rate limits, so ``DEFAULT_RATE_LIMIT`` (2 calls per second) is a conservative guess,
-not an official limit: the Central de Deudores has answered 429 at about 5 requests per
+not an official limit: the debtor registry has answered 429 at about 5 requests per
 second. Pass ``rate_limit`` to change it:
 
 .. code-block:: python

@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The README and the docs in English no longer mix in Spanish.** The APIs go by what they
+  are, with the BCRA's name next to it, and the examples use names in English. The loose page
+  in Spanish is gone from the docs (#196).
+
+### Fixed
+- The manual installation steps use `pip install .`: there is no `setup.py`.
+
 ## [1.3.0] - 2026-12-27
 
 ### Added

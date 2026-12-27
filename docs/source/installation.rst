@@ -38,7 +38,7 @@ If you're planning to contribute to the BCRA API Connector or need the latest de
 Manual Installation
 -------------------
 
-For those who prefer manual installation or are working in environments without internet access:
+To install from the source code:
 
 1. Download the source code from the `BCRA API Connector repository <https://github.com/PPeitsch/bcra-connector>`_.
 2. Navigate to the downloaded directory.
@@ -46,7 +46,7 @@ For those who prefer manual installation or are working in environments without 
 
    .. code-block:: bash
 
-      python setup.py install
+      pip install .
 
 Installation in a Virtual Environment
 -------------------------------------
