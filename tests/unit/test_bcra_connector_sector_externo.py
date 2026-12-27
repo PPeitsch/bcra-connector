@@ -11,7 +11,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from bcra_connector import BCRAApiError, BCRAConnector
+from bcra_connector import BCRAApiError, BCRAConnector, BCRAServerError
 from bcra_connector._http import HttpClient
 from bcra_connector.sector_externo import as_periodo
 
@@ -154,12 +154,33 @@ def test_concepts(mock_request: MagicMock) -> None:
         ("Mercado de Cambios", 5000),
     ]
     assert page.count == 2
+    assert page[0].to_dict() == {
+        "tipo": "Balance Cambiario",
+        "id": 1014,
+        "descripcion": "B",
+    }
 
 
 @patch.object(HttpClient, "request")
 def test_a_malformed_tree_names_the_field(mock_request: MagicMock) -> None:
     mock_request.return_value = {"periodo": "202609", "rubros": [{"codigo": 1}]}
     with pytest.raises(BCRAApiError, match="descripción"):
+        BCRAConnector().sector_externo.market("202609")
+
+
+@patch.object(HttpClient, "request")
+def test_an_api_error_reaches_the_caller_as_it_was(mock_request: MagicMock) -> None:
+    error = BCRAServerError("HTTP 503", 503)
+    mock_request.side_effect = error
+    with pytest.raises(BCRAServerError) as caught:
+        BCRAConnector().sector_externo.market("202609")
+    assert caught.value is error
+
+
+@patch.object(HttpClient, "request")
+def test_an_unexpected_error_says_what_was_being_read(mock_request: MagicMock) -> None:
+    mock_request.side_effect = RuntimeError("boom")
+    with pytest.raises(BCRAApiError, match="Error fetching mercado: boom"):
         BCRAConnector().sector_externo.market("202609")
 
 
