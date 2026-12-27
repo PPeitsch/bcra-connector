@@ -62,9 +62,8 @@ def test_each_method_reads_its_endpoint(
 
     mock_request.assert_called_once_with(f"transparencia/v1.0/{path}")
     assert len(page) == page.count == 1
-    row: Any = page[0]
-    assert type(row) is model
-    assert row.codigo_entidad == 11
+    assert [type(row) for row in page] == [model]
+    assert page[0].codigo_entidad == 11
 
 
 @pytest.mark.parametrize("method, path, model", METHODS)
