@@ -5,6 +5,7 @@ from .cambiarias import CambiariasClient
 from .cheques import ChequesClient
 from .deudores import DeudoresClient
 from .monetarias import MonetariasClient
+from .transparencia import TransparenciaClient
 
 __all__ = [
     "DomainClient",
@@ -12,4 +13,5 @@ __all__ = [
     "ChequesClient",
     "DeudoresClient",
     "MonetariasClient",
+    "TransparenciaClient",
 ]
