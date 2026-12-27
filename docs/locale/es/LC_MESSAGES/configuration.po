@@ -1,0 +1,442 @@
+# Spanish translations for bcra-connector.
+# Copyright (C) 2026 Pablo Peitsch
+# This file is distributed under the same license as the bcra-connector project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: bcra-connector VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 04:35-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../source/configuration.rst:2
+msgid "Configuration"
+msgstr "Configuración"
+
+#: ../source/configuration.rst:4
+msgid ""
+"The BCRA API Connector offers several configuration options to customize its "
+"behavior. This guide explains each option and how to use it."
+msgstr ""
+"BCRA API Connector tiene varias opciones para ajustar su comportamiento. Esta guía "
+"explica cada una y cómo usarla."
+
+#: ../source/configuration.rst:7
+msgid "Initialization Options"
+msgstr "Opciones al crear el conector"
+
+#: ../source/configuration.rst:9
+msgid ""
+"When creating a new instance of the `BCRAConnector`, you can pass the following "
+"parameters:"
+msgstr "Al crear una instancia de `BCRAConnector` se pueden pasar estos parámetros:"
+
+#: ../source/configuration.rst:11
+msgid ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(\n"
+"    language=\"es-AR\",\n"
+"    verify_ssl=True,\n"
+"    debug=False\n"
+")"
+msgstr ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(\n"
+"    language=\"es-AR\",\n"
+"    verify_ssl=True,\n"
+"    debug=False\n"
+")"
+
+#: ../source/configuration.rst:22
+msgid "Language"
+msgstr "Idioma"
+
+#: ../source/configuration.rst:24
+msgid "The `language` parameter sets the language for API responses. Available options are:"
+msgstr ""
+"El parámetro `language` define el idioma de las respuestas de la API. Las opciones "
+"son:"
+
+#: ../source/configuration.rst:26
+msgid "`\"es-AR\"` (default): Spanish (Argentina)"
+msgstr "`\"es-AR\"` (por defecto): español (Argentina)"
+
+#: ../source/configuration.rst:27
+msgid "`\"en-US\"`: English (United States)"
+msgstr "`\"en-US\"`: inglés (Estados Unidos)"
+
+#: ../source/configuration.rst:29
+msgid "Example:"
+msgstr "Ejemplo:"
+
+#: ../source/configuration.rst:31
+msgid ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(language=\"en-US\")"
+msgstr ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(language=\"en-US\")"
+
+#: ../source/configuration.rst:38
+msgid "SSL Verification"
+msgstr "Verificación SSL"
+
+#: ../source/configuration.rst:40
+msgid ""
+"The `verify_ssl` parameter determines whether SSL certificates should be verified "
+"during API requests. By default, it's set to `True`."
+msgstr ""
+"El parámetro `verify_ssl` define si se verifican los certificados SSL en las "
+"consultas a la API. Por defecto es `True`."
+
+#: ../source/configuration.rst:42
+msgid "To disable SSL verification (not recommended for production):"
+msgstr "Para desactivar la verificación SSL (no recomendado en producción):"
+
+#: ../source/configuration.rst:44
+msgid ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(verify_ssl=False)"
+msgstr ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(verify_ssl=False)"
+
+#: ../source/configuration.rst:50
+msgid ""
+"Behind a proxy that inspects TLS, pass the path to its CA bundle instead of disabling"
+" verification. A path that doesn't exist raises ``ValueError`` right away:"
+msgstr ""
+"Detrás de un proxy que inspecciona TLS, pasá la ruta a su archivo de certificados (CA"
+" bundle) en vez de desactivar la verificación. Una ruta que no existe da "
+"``ValueError`` enseguida:"
+
+#: ../source/configuration.rst:53
+msgid "connector = BCRAConnector(verify_ssl=\"/etc/ssl/certs/corporate-ca.pem\")"
+msgstr "connector = BCRAConnector(verify_ssl=\"/etc/ssl/certs/corporate-ca.pem\")"
+
+#: ../source/configuration.rst:58
+msgid "Custom Session"
+msgstr "Sesión propia"
+
+#: ../source/configuration.rst:60
+msgid ""
+"Pass your own ``requests.Session`` to control adapters, proxies or connection "
+"pooling. The connector sets its headers on it and uses it for every request; since "
+"the session is yours, ``close()`` leaves it open:"
+msgstr ""
+"Pasá tu propia ``requests.Session`` para controlar los adaptadores, los proxies o las"
+" conexiones. El conector le agrega sus cabeceras y la usa en todas las consultas; "
+"como la sesión es tuya, ``close()`` la deja abierta:"
+
+#: ../source/configuration.rst:64
+#, python-brace-format
+msgid ""
+"import requests\n"
+"from requests.adapters import HTTPAdapter\n"
+"\n"
+"session = requests.Session()\n"
+"session.mount(\"https://\", HTTPAdapter(pool_maxsize=50))\n"
+"session.proxies = {\"https\": \"http://proxy.corp:8080\"}\n"
+"\n"
+"connector = BCRAConnector(session=session)"
+msgstr ""
+"import requests\n"
+"from requests.adapters import HTTPAdapter\n"
+"\n"
+"session = requests.Session()\n"
+"session.mount(\"https://\", HTTPAdapter(pool_maxsize=50))\n"
+"session.proxies = {\"https\": \"http://proxy.corp:8080\"}\n"
+"\n"
+"connector = BCRAConnector(session=session)"
+
+#: ../source/configuration.rst:76
+msgid "Closing the Connection"
+msgstr "Cerrar la conexión"
+
+#: ../source/configuration.rst:78
+msgid ""
+"Each connector keeps a ``requests`` session with pooled connections. Call ``close()``"
+" when you're done, or use it as a context manager:"
+msgstr ""
+"Cada conector mantiene una sesión de ``requests`` con conexiones abiertas. Llamá a "
+"``close()`` al terminar, o usalo como gestor de contexto:"
+
+#: ../source/configuration.rst:81
+msgid ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"with BCRAConnector() as connector:\n"
+"    latest = connector.monetarias.latest(1)"
+msgstr ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"with BCRAConnector() as connector:\n"
+"    latest = connector.monetarias.latest(1)"
+
+#: ../source/configuration.rst:88
+msgid "Requests are sent with ``User-Agent: bcra-connector/<version>``."
+msgstr "Las consultas se mandan con ``User-Agent: bcra-connector/<version>``."
+
+#: ../source/configuration.rst:91
+msgid "Debug Mode"
+msgstr "Modo de depuración"
+
+#: ../source/configuration.rst:93
+msgid ""
+"The connector logs through the standard ``logging`` module under the "
+"``bcra_connector`` logger, and doesn't configure any output: nothing is printed "
+"unless your application configures logging. To see its records, configure logging as "
+"usual:"
+msgstr ""
+"El conector registra con el módulo estándar ``logging``, bajo el nombre "
+"``bcra_connector``, y no configura ninguna salida: no se muestra nada salvo que tu "
+"aplicación configure el registro. Para ver sus mensajes, configuralo como siempre:"
+
+#: ../source/configuration.rst:97
+msgid ""
+"import logging\n"
+"\n"
+"logging.basicConfig(level=logging.INFO)\n"
+"logging.getLogger(\"bcra_connector\").setLevel(logging.DEBUG)  # only this library"
+msgstr ""
+"import logging\n"
+"\n"
+"logging.basicConfig(level=logging.INFO)\n"
+"logging.getLogger(\"bcra_connector\").setLevel(logging.DEBUG)  # sólo esta biblioteca"
+
+#: ../source/configuration.rst:104
+msgid ""
+"``debug=True`` is a shortcut for troubleshooting: it sets the ``bcra_connector`` "
+"logger to ``DEBUG`` and, only if no handler would receive the records, adds one that "
+"writes to stderr."
+msgstr ""
+"``debug=True`` es un atajo para buscar problemas: pone el registro de "
+"``bcra_connector`` en ``DEBUG`` y, sólo si nadie fuera a recibir los mensajes, agrega"
+" una salida a stderr."
+
+#: ../source/configuration.rst:108
+msgid ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(debug=True)"
+msgstr ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(debug=True)"
+
+#: ../source/configuration.rst:114
+msgid ""
+"CUIT/CUIL numbers are masked in log messages and in the messages of the exceptions "
+"the connector raises."
+msgstr ""
+"Los CUIT/CUIL salen enmascarados en los mensajes del registro y en los de las "
+"excepciones que lanza el conector."
+
+#: ../source/configuration.rst:118
+msgid "Retry Behavior"
+msgstr "Reintentos"
+
+#: ../source/configuration.rst:120
+msgid ""
+"The connector retries transient failures (HTTP 429 and 5xx, timeouts and connection "
+"errors) with exponential backoff: the delay is ``retry_delay * 2 ** attempt``."
+msgstr ""
+"El conector reintenta las fallas pasajeras (HTTP 429 y 5xx, tiempo agotado y errores "
+"de conexión) con espera exponencial: la espera es ``retry_delay * 2 ** intento``."
+
+#: ../source/configuration.rst:123
+msgid "``retries``: attempts per request before giving up (default: 3)"
+msgstr "``retries``: intentos por consulta antes de abandonar (por defecto: 3)"
+
+#: ../source/configuration.rst:124
+msgid "``retry_delay``: base delay between retries, in seconds (default: 1)"
+msgstr "``retry_delay``: espera base entre reintentos, en segundos (por defecto: 1)"
+
+#: ../source/configuration.rst:126
+msgid ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(retries=5, retry_delay=2)"
+msgstr ""
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"connector = BCRAConnector(retries=5, retry_delay=2)"
+
+#: ../source/configuration.rst:132
+msgid ""
+"When a 429 or 503 response carries a ``Retry-After`` header (in seconds or as an HTTP"
+" date), the connector waits what the server asks instead of the exponential delay, up"
+" to ``max_retry_after`` seconds (default: 30). A longer value is cut down to that "
+"cap, so a malformed header can't hang your application."
+msgstr ""
+"Si una respuesta 429 o 503 trae la cabecera ``Retry-After`` (en segundos o como fecha"
+" HTTP), el conector espera lo que pide el servidor en vez de la espera exponencial, "
+"hasta ``max_retry_after`` segundos (por defecto: 30). Un valor mayor se recorta a ese"
+" tope, así una cabecera errónea no cuelga tu aplicación."
+
+#: ../source/configuration.rst:137
+msgid ""
+"On a 429 the connector also logs the response headers at ``WARNING``: the BCRA "
+"doesn't document its limits, and those headers are the only hint of what it expects."
+msgstr ""
+"Ante un 429, el conector también registra las cabeceras de la respuesta como "
+"``WARNING``: el BCRA no documenta sus límites, y esas cabeceras son la única pista de"
+" lo que espera."
+
+#: ../source/configuration.rst:141
+msgid "Rate Limiting"
+msgstr "Límite de ritmo"
+
+#: ../source/configuration.rst:143
+msgid ""
+"The connector throttles its own requests on the client side. The BCRA doesn't publish"
+" rate limits, so ``DEFAULT_RATE_LIMIT`` (2 calls per second) is a conservative guess,"
+" not an official limit: the debtor registry has answered 429 at about 5 requests per "
+"second. Pass ``rate_limit`` to change it:"
+msgstr ""
+"El conector limita sus propias consultas. El BCRA no publica límites, así que "
+"``DEFAULT_RATE_LIMIT`` (2 consultas por segundo) es un valor prudente y no oficial: "
+"la Central de Deudores respondió 429 a unas 5 consultas por segundo. Se cambia con "
+"``rate_limit``:"
+
+#: ../source/configuration.rst:148
+msgid ""
+"from bcra_connector import BCRAConnector, RateLimitConfig\n"
+"\n"
+"connector = BCRAConnector(rate_limit=RateLimitConfig(calls=1, period=1.0))"
+msgstr ""
+"from bcra_connector import BCRAConnector, RateLimitConfig\n"
+"\n"
+"connector = BCRAConnector(rate_limit=RateLimitConfig(calls=1, period=1.0))"
+
+#: ../source/configuration.rst:154
+msgid ""
+"``calls`` per ``period`` is the sustained rate: a loop that keeps requesting gets one"
+" request every ``period / calls`` seconds. After an idle spell, up to ``calls`` "
+"requests go out back to back before the spacing starts (it is a token bucket), so no "
+"window of ``period`` seconds carries more than about twice ``calls``."
+msgstr ""
+"``calls`` por ``period`` es el ritmo sostenido: un ciclo que consulta sin parar hace "
+"una consulta cada ``period / calls`` segundos. Después de un rato sin uso, salen "
+"hasta ``calls`` consultas seguidas antes de empezar a espaciarlas (es un *token "
+"bucket*), así que en ninguna ventana de ``period`` segundos hay más de "
+"aproximadamente el doble de ``calls``."
+
+#: ../source/configuration.rst:159
+msgid ""
+"The limiter belongs to the connector instance and lives in the process. Several "
+"processes or workers, each with its own connector, don't coordinate with each other: "
+"if they share the BCRA's budget, splitting it between them is up to your application."
+msgstr ""
+"El límite es de cada instancia del conector y vive en el proceso. Si hay varios "
+"procesos, cada uno con su conector, no se coordinan entre sí: si comparten la API, "
+"repartir el límite le toca a tu aplicación."
+
+#: ../source/configuration.rst:164
+msgid "Catalog Cache"
+msgstr "Caché de catálogos"
+
+#: ../source/configuration.rst:166
+msgid ""
+"Name-based helpers (``monetarias.find``, ``monetarias.history``) and "
+"``cheques.is_reported`` look names up in reference catalogs: the variables catalog "
+"and the list of financial entities. Each connector instance reuses those catalogs for"
+" ``cache_ttl`` seconds (default: 300) instead of downloading them on every lookup."
+msgstr ""
+"Los métodos que buscan por nombre (``monetarias.find``, ``monetarias.history``) y "
+"``cheques.is_reported`` usan catálogos de referencia: el de variables y la lista de "
+"entidades financieras. Cada instancia del conector reutiliza esos catálogos durante "
+"``cache_ttl`` segundos (por defecto: 300) en vez de bajarlos en cada búsqueda."
+
+#: ../source/configuration.rst:171
+msgid ""
+"``connector.clear_cache()`` drops the cached catalogs so the next lookup refetches "
+"them."
+msgstr ""
+"``connector.clear_cache()`` descarta los catálogos guardados, así la búsqueda "
+"siguiente los vuelve a bajar."
+
+#: ../source/configuration.rst:172
+msgid "``cache_ttl=0`` disables the cache."
+msgstr "``cache_ttl=0`` desactiva la caché."
+
+#: ../source/configuration.rst:173
+msgid ""
+"``monetarias.list()`` and ``cheques.entities()`` are never cached: call them when you"
+" need fresh data (the catalog includes each series' latest value)."
+msgstr ""
+"``monetarias.list()`` y ``cheques.entities()`` nunca usan la caché: llamalos cuando "
+"necesites datos frescos (el catálogo incluye el último valor de cada serie)."
+
+#: ../source/configuration.rst:176
+msgid "connector = BCRAConnector(cache_ttl=0)"
+msgstr "connector = BCRAConnector(cache_ttl=0)"
+
+#: ../source/configuration.rst:181
+msgid "Transport"
+msgstr "Transporte"
+
+#: ../source/configuration.rst:183
+msgid "The remaining transport knobs, all constructor arguments with sensible defaults:"
+msgstr ""
+"El resto de las opciones de transporte, todas argumentos del constructor con valores "
+"por defecto razonables:"
+
+#: ../source/configuration.rst:185
+msgid ""
+"``base_url``: root of the BCRA API (default: ``\"https://api.bcra.gob.ar\"``). Point "
+"it at a mock server or a proxy when testing."
+msgstr ""
+"``base_url``: raíz de la API del BCRA (por defecto: ``\"https://api.bcra.gob.ar\"``)."
+" Apuntala a un servidor simulado o a un proxy para hacer pruebas."
+
+#: ../source/configuration.rst:187
+msgid ""
+"``page_size``: page size asked of Monetarias v4.0 (default: 3000, the largest it "
+"accepts; without an explicit limit the API returns 1000)."
+msgstr ""
+"``page_size``: tamaño de página que se pide a Monetarias v4.0 (por defecto: 3000, el "
+"máximo que acepta; sin un límite explícito la API devuelve 1000)."
+
+#: ../source/configuration.rst:189
+msgid ""
+"``fx_page_size``: page size asked of Estadísticas Cambiarias v1.0 (default: 1000, the"
+" largest it accepts)."
+msgstr ""
+"``fx_page_size``: tamaño de página que se pide a Estadísticas Cambiarias v1.0 (por "
+"defecto: 1000, el máximo que acepta)."
+
+#: ../source/configuration.rst:191
+msgid ""
+"``max_pages``: safety cap on how many pages the helpers that walk a whole range will "
+"fetch (default: 100). It stops a paging loop against an endpoint that ignores "
+"``Offset``."
+msgstr ""
+"``max_pages``: tope de páginas que bajan los métodos que recorren un rango entero "
+"(por defecto: 100). Corta un ciclo de paginado si la API ignora ``Offset``."
+
+#: ../source/configuration.rst:195
+msgid "connector = BCRAConnector(base_url=\"http://localhost:8080\", page_size=100)"
+msgstr "connector = BCRAConnector(base_url=\"http://localhost:8080\", page_size=100)"
+
+#: ../source/configuration.rst:199
+msgid ""
+"Every setting is fixed when the connector is constructed: build another instance to "
+"configure it differently."
+msgstr "La configuración queda fija al crear el conector: para cambiarla, creá otra instancia."

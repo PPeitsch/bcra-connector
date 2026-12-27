@@ -1,0 +1,120 @@
+# Spanish translations for bcra-connector.
+# Copyright (C) 2026 Pablo Peitsch
+# This file is distributed under the same license as the bcra-connector project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: bcra-connector VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 04:35-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../source/contributing.rst:2
+msgid "Contributing to BCRA API Connector"
+msgstr "Contribuir a BCRA API Connector"
+
+#: ../source/contributing.rst:4
+msgid ""
+"We welcome contributions to the BCRA API Connector project! This document provides "
+"guidelines for contributing to the project."
+msgstr ""
+"Las contribuciones a BCRA API Connector son bienvenidas. Esta página explica cómo "
+"hacerlas."
+
+#: ../source/contributing.rst:7
+msgid "Getting Started"
+msgstr "Primeros pasos"
+
+#: ../source/contributing.rst:9
+msgid "Fork the repository on GitHub."
+msgstr "Hacé un fork del repositorio en GitHub."
+
+#: ../source/contributing.rst:10
+msgid "Clone your fork locally."
+msgstr "Cloná tu fork en tu máquina."
+
+#: ../source/contributing.rst:11
+msgid "Create a new branch for your feature or bug fix."
+msgstr "Creá una rama nueva para tu función o corrección."
+
+#: ../source/contributing.rst:12
+msgid "Make your changes and commit them with clear, descriptive commit messages."
+msgstr "Hacé los cambios y commitealos con mensajes claros y descriptivos."
+
+#: ../source/contributing.rst:13
+msgid "Push your changes to your fork on GitHub."
+msgstr "Subí los cambios a tu fork en GitHub."
+
+#: ../source/contributing.rst:14
+msgid "Submit a pull request to the main repository."
+msgstr "Abrí un pull request al repositorio principal."
+
+#: ../source/contributing.rst:17
+msgid "Code Style"
+msgstr "Estilo de código"
+
+#: ../source/contributing.rst:19
+msgid "Follow PEP 8 guidelines for Python code."
+msgstr "Seguí las pautas de PEP 8 para el código Python."
+
+#: ../source/contributing.rst:20
+msgid "Use meaningful variable and function names."
+msgstr "Usá nombres de variables y funciones que digan algo."
+
+#: ../source/contributing.rst:21
+msgid "Write clear comments and docstrings."
+msgstr "Escribí comentarios y docstrings claros."
+
+#: ../source/contributing.rst:24
+msgid "Testing"
+msgstr "Tests"
+
+#: ../source/contributing.rst:26
+msgid "Add tests for new features or bug fixes."
+msgstr "Agregá tests para las funciones nuevas y las correcciones."
+
+#: ../source/contributing.rst:27
+msgid "Ensure all tests pass before submitting a pull request."
+msgstr "Verificá que pasen todos los tests antes de abrir un pull request."
+
+#: ../source/contributing.rst:30
+msgid "Reporting Issues"
+msgstr "Reportar problemas"
+
+#: ../source/contributing.rst:32
+msgid "Use the GitHub issue tracker to report bugs or suggest features."
+msgstr "Usá los issues de GitHub para reportar errores o proponer funciones."
+
+#: ../source/contributing.rst:33
+msgid "Provide as much detail as possible, including steps to reproduce for bugs."
+msgstr "Dá todos los detalles posibles y, si es un error, los pasos para reproducirlo."
+
+#: ../source/contributing.rst:36
+msgid "Pull Requests"
+msgstr "Pull requests"
+
+#: ../source/contributing.rst:38
+msgid "Clearly describe the problem and solution in the PR description."
+msgstr "Describí con claridad el problema y la solución en la descripción del PR."
+
+#: ../source/contributing.rst:39
+msgid "Include any relevant issue numbers."
+msgstr "Incluí los números de los issues relacionados."
+
+#: ../source/contributing.rst:40
+msgid "Keep PRs focused on a single change rather than multiple unrelated changes."
+msgstr "Que cada PR tenga un solo cambio, y no varios sin relación."
+
+#: ../source/contributing.rst:42
+msgid "Thank you for contributing to BCRA API Connector!"
+msgstr "¡Gracias por contribuir a BCRA API Connector!"

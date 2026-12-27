@@ -22,6 +22,15 @@ extensions = [
     "myst_parser",
 ]
 
+# -- Languages ---------------------------------------------------------------
+# The source is in English and the Spanish catalogs are in docs/locale. Read the Docs
+# has a project per language and passes ``-D language=es`` to the Spanish one. What a
+# catalog doesn't have shows up in English.
+language = "en"
+locale_dirs = ["../locale"]
+gettext_compact = False
+gettext_additional_targets = ["literal-block"]
+
 # Support both RST and Markdown files
 source_suffix = {
     ".rst": "restructuredtext",

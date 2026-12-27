@@ -32,9 +32,6 @@ Features
 * Retries with exponential backoff, rate limiting and configurable timeouts
 * Library-friendly logging: silent unless your application configures it
 
-Contents
---------
-
 .. toctree::
    :maxdepth: 2
    :caption: Contents:

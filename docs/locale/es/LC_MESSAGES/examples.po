@@ -1,0 +1,156 @@
+# Spanish translations for bcra-connector.
+# Copyright (C) 2026 Pablo Peitsch
+# This file is distributed under the same license as the bcra-connector project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: bcra-connector VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 04:35-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../source/examples.rst:2
+msgid "Examples"
+msgstr "Ejemplos"
+
+#: ../source/examples.rst:4
+msgid ""
+"This section provides detailed examples of how to use the BCRA API Connector for "
+"various tasks."
+msgstr ""
+"Esta sección tiene ejemplos completos de cómo usar BCRA API Connector. Los "
+"comentarios del código están en inglés."
+
+#: ../source/examples.rst:7
+msgid "Fetching Principal Variables"
+msgstr "Principales variables"
+
+#: ../source/examples.rst:9
+msgid ""
+"The following example demonstrates how to fetch and visualize the principal variables"
+" from the BCRA API."
+msgstr "Este ejemplo trae las principales variables de la API del BCRA y las grafica."
+
+#: ../source/examples.rst:15
+msgid ""
+"Running it saves a bar plot of the top 10 principal variables to "
+"``docs/build/_static/images/``."
+msgstr ""
+"Al correrlo, guarda un gráfico de barras con las 10 primeras variables en "
+"``docs/build/_static/images/``."
+
+#: ../source/examples.rst:19
+msgid "Retrieving Historical Data"
+msgstr "Datos históricos"
+
+#: ../source/examples.rst:21
+msgid ""
+"This example shows how to retrieve historical data for a specific variable and plot "
+"it."
+msgstr "Este ejemplo trae los datos históricos de una variable y los grafica."
+
+#: ../source/examples.rst:27
+msgid "Running it saves a line plot of the variable's values over time."
+msgstr "Al correrlo, guarda un gráfico de líneas con los valores de la variable en el tiempo."
+
+#: ../source/examples.rst:30
+msgid "Getting Latest Values"
+msgstr "Últimos valores"
+
+#: ../source/examples.rst:32
+msgid "Here's how to fetch and compare the latest values for multiple variables."
+msgstr "Este ejemplo trae y compara los últimos valores de varias variables."
+
+#: ../source/examples.rst:38
+msgid "Running it saves a bar plot comparing the latest values."
+msgstr "Al correrlo, guarda un gráfico de barras que compara los últimos valores."
+
+#: ../source/examples.rst:41
+msgid "Error Handling"
+msgstr "Manejo de errores"
+
+#: ../source/examples.rst:43
+msgid "The following example demonstrates how the connector handles various error scenarios."
+msgstr "Este ejemplo muestra cómo responde el conector ante distintos errores."
+
+#: ../source/examples.rst:50
+msgid "Connector Configuration"
+msgstr "Configuración del conector"
+
+#: ../source/examples.rst:52
+msgid "This example showcases different configuration options for the BCRA API Connector."
+msgstr "Este ejemplo muestra distintas opciones de configuración de BCRA API Connector."
+
+#: ../source/examples.rst:59
+msgid "Reported Checks"
+msgstr "Cheques denunciados"
+
+#: ../source/examples.rst:61
+msgid ""
+"This example demonstrates how to interact with the checks API (Cheques Denunciados), "
+"including fetching financial entities and checking for reported checks."
+msgstr ""
+"Este ejemplo usa la API de Cheques Denunciados: trae las entidades financieras y "
+"verifica si un cheque está denunciado."
+
+#: ../source/examples.rst:68
+msgid "Exchange Rates"
+msgstr "Tipo de cambio"
+
+#: ../source/examples.rst:70
+msgid ""
+"This example shows how to use the exchange rates API (Estadísticas Cambiarias) to "
+"fetch currencies, quotations, and evolution data."
+msgstr ""
+"Este ejemplo usa la API de Estadísticas Cambiarias: trae las monedas, las "
+"cotizaciones y su evolución."
+
+#: ../source/examples.rst:77
+msgid "Debtor Registry"
+msgstr "Central de Deudores"
+
+#: ../source/examples.rst:79
+msgid ""
+"This example queries the debtor registry (Central de Deudores): the debts, the "
+"24-month history and the rejected checks of a tax ID (CUIT/CUIL)."
+msgstr ""
+"Este ejemplo consulta la Central de Deudores: las deudas, la historia de 24 meses y "
+"los cheques rechazados de un CUIT/CUIL."
+
+#: ../source/examples.rst:86
+msgid "Bank Products"
+msgstr "Productos de los bancos"
+
+#: ../source/examples.rst:88
+msgid ""
+"This example compares the time deposit rates that each entity reports (Régimen de "
+"Transparencia)."
+msgstr ""
+"Este ejemplo compara las tasas de plazos fijos que informa cada entidad (Régimen de "
+"Transparencia)."
+
+#: ../source/examples.rst:95
+msgid "Foreign Exchange Market"
+msgstr "Mercado de cambios"
+
+#: ../source/examples.rst:97
+msgid "This example prints the exchange balance of the last published month (Sector Externo)."
+msgstr "Este ejemplo muestra el balance cambiario del último mes publicado (Sector Externo)."
+
+#: ../source/examples.rst:103
+msgid ""
+"These examples provide a comprehensive overview of the BCRA API Connector's "
+"capabilities and usage patterns."
+msgstr ""
+"Estos ejemplos dan un panorama completo de lo que puede hacer BCRA API Connector y de"
+" cómo usarlo."

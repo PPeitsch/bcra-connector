@@ -1,0 +1,155 @@
+# Spanish translations for bcra-connector.
+# Copyright (C) 2026 Pablo Peitsch
+# This file is distributed under the same license as the bcra-connector project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: bcra-connector VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 04:35-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../source/index.rst:35
+msgid "Contents:"
+msgstr "Contenido:"
+
+#: ../source/index.rst:-1
+msgid ""
+"Python client for the public APIs of Argentina's Central Bank (BCRA): exchange rates,"
+" monetary series, debtor registry by tax ID (CUIT), reported checks and bank "
+"products."
+msgstr ""
+"Cliente Python para las API públicas del Banco Central de la República Argentina "
+"(BCRA): tipo de cambio, variables monetarias, Central de Deudores por CUIT, cheques "
+"denunciados y productos de cada banco."
+
+#: ../source/index.rst:-1
+msgid ""
+"BCRA, BCRA API, Python, Central Bank of Argentina, exchange rate, debtor registry, "
+"Central de Deudores, CUIT, rejected checks"
+msgstr ""
+"BCRA, API BCRA, Python, Banco Central de la República Argentina, tipo de cambio, "
+"Central de Deudores, CUIT, cheques rechazados, reservas"
+
+#: ../source/index.rst:6
+msgid "bcra-connector: Python client for the BCRA APIs"
+msgstr "bcra-connector: cliente Python para las API del BCRA"
+
+#: ../source/index.rst:8
+msgid ""
+"The BCRA API Connector is a Python library that provides a convenient interface to "
+"interact with the public APIs of the Central Bank of Argentina (BCRA, for its name in"
+" Spanish):"
+msgstr ""
+"BCRA API Connector es una biblioteca de Python para consultar las API públicas del "
+"Banco Central de la República Argentina (BCRA):"
+
+#: ../source/index.rst:10
+msgid "Monetary series and principal variables (*Estadísticas Monetarias* v4.0)"
+msgstr "Series y principales variables monetarias (*Estadísticas Monetarias* v4.0)"
+
+#: ../source/index.rst:11
+msgid "Exchange rates (*Estadísticas Cambiarias* v1.0)"
+msgstr "Tipo de cambio (*Estadísticas Cambiarias* v1.0)"
+
+#: ../source/index.rst:12
+msgid "Debtor registry (*Central de Deudores* v1.0)"
+msgstr "Deudas por CUIT (*Central de Deudores* v1.0)"
+
+#: ../source/index.rst:13
+msgid "Reported checks (*Cheques Denunciados* v1.0)"
+msgstr "Cheques extraviados, sustraídos o adulterados (*Cheques Denunciados* v1.0)"
+
+#: ../source/index.rst:14
+msgid "Bank products (*Régimen de Transparencia* v1.0)"
+msgstr "Productos de los bancos (*Régimen de Transparencia* v1.0)"
+
+#: ../source/index.rst:15
+msgid "Foreign exchange market (*Estadísticas del Sector Externo* v1.0)"
+msgstr "Mercado de cambios (*Estadísticas del Sector Externo* v1.0)"
+
+#: ../source/index.rst:17
+msgid ""
+"Methods are in English. The clients and the fields of the results keep the names the "
+"BCRA gives them, in Spanish, so they match its documentation."
+msgstr ""
+"Los métodos están en inglés. Los clientes y los campos de los resultados conservan "
+"los nombres que les da el BCRA, así coinciden con su documentación."
+
+#: ../source/index.rst:21
+msgid "Features"
+msgstr "Qué se puede hacer"
+
+#: ../source/index.rst:23
+msgid "Fetch the catalog of monetary series and their full history (paginated automatically)"
+msgstr "Bajar el catálogo de series monetarias y su historia completa (pagina solo)"
+
+#: ../source/index.rst:24
+msgid "Get the latest value for a variable, or look it up by name"
+msgstr "Consultar el último valor de una variable, o buscarla por nombre"
+
+#: ../source/index.rst:25
+msgid "Check whether a check is reported, by entity name"
+msgstr "Saber si un cheque está denunciado, por nombre del banco"
+
+#: ../source/index.rst:26
+msgid "Retrieve exchange rates, currency evolution and currency pairs"
+msgstr "Consultar cotizaciones, su evolución y pares de monedas"
+
+#: ../source/index.rst:27
+msgid "Query debts and rejected checks by CUIT/CUIL"
+msgstr "Consultar deudas y cheques rechazados por CUIT/CUIL"
+
+#: ../source/index.rst:28
+msgid "Compare what each bank offers: time deposits, loans, credit cards and packages"
+msgstr ""
+"Comparar lo que ofrece cada banco: plazos fijos, préstamos, tarjetas de crédito y "
+"paquetes"
+
+#: ../source/index.rst:29
+msgid "Follow the foreign exchange market by month, concept and sector"
+msgstr "Seguir el mercado de cambios por mes, concepto y sector"
+
+#: ../source/index.rst:30
+msgid "Typed dataclasses for every response, with optional pandas conversion"
+msgstr "Dataclasses con tipos en todas las respuestas, y conversión opcional a pandas"
+
+#: ../source/index.rst:31
+msgid "Typed exceptions (``BCRANotFoundError``, ``BCRARateLimitError``, ``BCRAServerError``)"
+msgstr ""
+"Excepciones con tipo (``BCRANotFoundError``, ``BCRARateLimitError``, "
+"``BCRAServerError``)"
+
+#: ../source/index.rst:32
+msgid "Retries with exponential backoff, rate limiting and configurable timeouts"
+msgstr "Reintentos con espera exponencial, límite de ritmo y tiempos de espera configurables"
+
+#: ../source/index.rst:33
+msgid "Library-friendly logging: silent unless your application configures it"
+msgstr "Registro discreto: no escribe nada salvo que tu aplicación lo configure"
+
+#: ../source/index.rst:48
+msgid "Indices and tables"
+msgstr "Índices y tablas"
+
+#: ../source/index.rst:50
+msgid ":ref:`genindex`"
+msgstr ":ref:`genindex`"
+
+#: ../source/index.rst:51
+msgid ":ref:`modindex`"
+msgstr ":ref:`modindex`"
+
+#: ../source/index.rst:52
+msgid ":ref:`search`"
+msgstr ":ref:`search`"

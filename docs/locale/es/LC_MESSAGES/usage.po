@@ -1,0 +1,921 @@
+# Spanish translations for bcra-connector.
+# Copyright (C) 2026 Pablo Peitsch
+# This file is distributed under the same license as the bcra-connector project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: bcra-connector VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 04:35-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../source/usage.rst:2
+msgid "Usage"
+msgstr "Uso"
+
+#: ../source/usage.rst:4
+msgid ""
+"This guide provides an overview of how to use the BCRA API Connector for various "
+"tasks."
+msgstr "Esta guía muestra cómo usar BCRA API Connector para distintas tareas."
+
+#: ../source/usage.rst:7
+msgid "Initializing the Connector"
+msgstr "Crear el conector"
+
+#: ../source/usage.rst:9
+msgid ""
+"To start using the BCRA API Connector, first import the necessary classes and create "
+"an instance of the `BCRAConnector`:"
+msgstr ""
+"Para empezar a usar BCRA API Connector, importá las clases necesarias y creá una "
+"instancia de `BCRAConnector`:"
+
+#: ../source/usage.rst:11
+msgid ""
+"from datetime import date, datetime, timedelta\n"
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"# Initialize the connector (default language is Spanish)\n"
+"connector = BCRAConnector()\n"
+"\n"
+"# For English responses, use:\n"
+"# connector = BCRAConnector(language=\"en-US\")"
+msgstr ""
+"from datetime import date, datetime, timedelta\n"
+"from bcra_connector import BCRAConnector\n"
+"\n"
+"# Crear el conector (por defecto, las respuestas vienen en español)\n"
+"connector = BCRAConnector()\n"
+"\n"
+"# Para respuestas en inglés:\n"
+"# connector = BCRAConnector(language=\"en-US\")"
+
+#: ../source/usage.rst:23
+msgid "Dates"
+msgstr "Fechas"
+
+#: ../source/usage.rst:25
+msgid ""
+"Every parameter that takes a date accepts a :class:`datetime.date`, a "
+":class:`datetime.datetime` or an ISO 8601 string, and they are interchangeable:"
+msgstr ""
+"Todo parámetro que recibe una fecha acepta un :class:`datetime.date`, un "
+":class:`datetime.datetime` o un texto ISO 8601, y son intercambiables:"
+
+#: ../source/usage.rst:28
+msgid ""
+"from datetime import date\n"
+"\n"
+"connector.cambiarias.quotations(date(2024, 6, 12))\n"
+"connector.cambiarias.quotations(\"2024-06-12\")     # same request"
+msgstr ""
+"from datetime import date\n"
+"\n"
+"connector.cambiarias.quotations(date(2024, 6, 12))\n"
+"connector.cambiarias.quotations(\"2024-06-12\")     # la misma consulta"
+
+#: ../source/usage.rst:35
+msgid ""
+"A ``datetime`` has its time dropped — the BCRA API works in whole days — and a string"
+" is parsed, so a malformed one fails immediately with a ``ValueError`` naming the "
+"parameter instead of becoming an opaque API error:"
+msgstr ""
+"De un ``datetime`` se descarta la hora, porque la API del BCRA trabaja con días "
+"enteros. Un texto se interpreta antes de consultar: si está mal escrito, falla "
+"enseguida con un ``ValueError`` que nombra el parámetro, en vez de terminar en un "
+"error poco claro de la API:"
+
+#: ../source/usage.rst:39
+msgid ""
+"connector.cambiarias.quotations(\"12/06/2024\")\n"
+"# ValueError: 'fecha' must be an ISO 8601 date (YYYY-MM-DD), got '12/06/2024'"
+msgstr ""
+"connector.cambiarias.quotations(\"12/06/2024\")\n"
+"# ValueError: 'fecha' must be an ISO 8601 date (YYYY-MM-DD), got '12/06/2024'"
+
+#: ../source/usage.rst:44
+msgid "Dates always come **back** as :class:`datetime.date`, everywhere in the library."
+msgstr "Las fechas siempre **vuelven** como :class:`datetime.date`, en toda la biblioteca."
+
+#: ../source/usage.rst:47
+msgid "Fetching Principal Variables"
+msgstr "Principales variables"
+
+#: ../source/usage.rst:49
+msgid "To retrieve all principal variables published by BCRA:"
+msgstr "Para traer todas las principales variables que publica el BCRA:"
+
+#: ../source/usage.rst:51
+#, python-brace-format
+msgid ""
+"variables = connector.monetarias.list()\n"
+"for var in variables[:5]:  # Print first 5 for brevity\n"
+"    print(f\"{var.descripcion}: {var.ult_valor_informado} "
+"({var.ult_fecha_informada})\")"
+msgstr ""
+"variables = connector.monetarias.list()\n"
+"for var in variables[:5]:  # sólo los primeros 5\n"
+"    print(f\"{var.descripcion}: {var.ult_valor_informado} "
+"({var.ult_fecha_informada})\")"
+
+#: ../source/usage.rst:57
+msgid ""
+"This returns a :class:`~bcra_connector.Page` of `PrincipalesVariables` objects, each "
+"containing information about a specific variable including metadata like "
+"`tipo_serie`, `periodicidad`, and `moneda`. See `Paged results`_ below."
+msgstr ""
+"Devuelve un :class:`~bcra_connector.Page` de objetos `PrincipalesVariables`, cada uno"
+" con la información de una variable, incluidos metadatos como `tipo_serie`, "
+"`periodicidad` y `moneda`. Ver `Resultados paginados`_ más abajo."
+
+#: ../source/usage.rst:62
+msgid "Retrieving Historical Data"
+msgstr "Datos históricos"
+
+#: ../source/usage.rst:64
+msgid "To fetch historical data for a specific variable:"
+msgstr "Para traer los datos históricos de una variable:"
+
+#: ../source/usage.rst:66
+#, python-brace-format
+msgid ""
+"id_variable = 1  # international reserves\n"
+"end_date = datetime.now()\n"
+"start_date = end_date - timedelta(days=30)\n"
+"response = connector.monetarias.series(id_variable, desde=start_date, hasta=end_date)"
+"\n"
+"for result in response:\n"
+"    for point in result.detalle[:5]:  # The API returns newest first\n"
+"        print(f\"{point.fecha}: {point.valor}\")\n"
+"\n"
+"print(f\"{response.received} of {response.count} available\")"
+msgstr ""
+"id_variable = 1  # reservas internacionales\n"
+"end_date = datetime.now()\n"
+"start_date = end_date - timedelta(days=30)\n"
+"response = connector.monetarias.series(id_variable, desde=start_date, hasta=end_date)"
+"\n"
+"for result in response:\n"
+"    for point in result.detalle[:5]:  # la API devuelve primero lo más reciente\n"
+"        print(f\"{point.fecha}: {point.valor}\")\n"
+"\n"
+"print(f\"{response.received} de {response.count} disponibles\")"
+
+#: ../source/usage.rst:78
+msgid ""
+"This returns a :class:`~bcra_connector.Page` of `DatosVariable` results, each with a "
+"`detalle` list of `DetalleMonetaria` data points."
+msgstr ""
+"Devuelve un :class:`~bcra_connector.Page` de resultados `DatosVariable`, cada uno con"
+" una lista `detalle` de datos `DetalleMonetaria`."
+
+#: ../source/usage.rst:82
+msgid "Getting the Latest Value"
+msgstr "Último valor"
+
+#: ../source/usage.rst:84
+msgid "To retrieve the most recent value for a variable:"
+msgstr "Para consultar el valor más reciente de una variable:"
+
+#: ../source/usage.rst:86
+#, python-brace-format
+msgid ""
+"latest = connector.monetarias.latest(id_variable)\n"
+"print(f\"Latest value for Variable {id_variable}: {latest.valor} ({latest.fecha})\")"
+msgstr ""
+"latest = connector.monetarias.latest(id_variable)\n"
+"print(f\"Último valor de la variable {id_variable}: {latest.valor} ({latest.fecha})\")"
+
+#: ../source/usage.rst:92
+msgid "Reported Checks (Cheques Denunciados)"
+msgstr "Cheques denunciados"
+
+#: ../source/usage.rst:94
+msgid "To fetch information about financial entities:"
+msgstr "Para traer la lista de entidades financieras:"
+
+#: ../source/usage.rst:96
+#, python-brace-format
+msgid ""
+"entities = connector.cheques.entities()\n"
+"for entity in entities[:5]:  # Print first 5 for brevity\n"
+"    print(f\"{entity.codigo_entidad}: {entity.denominacion}\")"
+msgstr ""
+"entities = connector.cheques.entities()\n"
+"for entity in entities[:5]:  # sólo los primeros 5\n"
+"    print(f\"{entity.codigo_entidad}: {entity.denominacion}\")"
+
+#: ../source/usage.rst:102
+msgid "To check if a specific check is reported:"
+msgstr "Para saber si un cheque está denunciado:"
+
+#: ../source/usage.rst:104
+#, python-brace-format
+msgid ""
+"entity_code = 11  # Example entity code\n"
+"check_number = 20377516  # Example check number\n"
+"check = connector.cheques.reported(entity_code, check_number)\n"
+"print(f\"Check {check.numero_cheque} is {'reported' if check.denunciado else 'not "
+"reported'}\")"
+msgstr ""
+"entity_code = 11  # código de entidad de ejemplo\n"
+"check_number = 20377516  # número de cheque de ejemplo\n"
+"check = connector.cheques.reported(entity_code, check_number)\n"
+"print(f\"El cheque {check.numero_cheque} {'está' if check.denunciado else 'no está'} "
+"denunciado\")"
+
+#: ../source/usage.rst:112
+msgid "Exchange Rates (Estadísticas Cambiarias)"
+msgstr "Tipo de cambio (Estadísticas Cambiarias)"
+
+#: ../source/usage.rst:114
+msgid "To fetch the list of all currencies:"
+msgstr "Para traer la lista de todas las monedas:"
+
+#: ../source/usage.rst:116
+#, python-brace-format
+msgid ""
+"currencies = connector.cambiarias.currencies()\n"
+"for currency in currencies[:5]:  # Print first 5 for brevity\n"
+"    print(f\"{currency.codigo}: {currency.denominacion}\")"
+msgstr ""
+"currencies = connector.cambiarias.currencies()\n"
+"for currency in currencies[:5]:  # sólo los primeros 5\n"
+"    print(f\"{currency.codigo}: {currency.denominacion}\")"
+
+#: ../source/usage.rst:122
+msgid "To get currency quotations for a specific date:"
+msgstr "Para traer las cotizaciones de una fecha:"
+
+#: ../source/usage.rst:124
+#, python-brace-format
+msgid ""
+"day = date(2024, 6, 12)  # a datetime or \"2024-06-12\" work too\n"
+"quotations = connector.cambiarias.quotations(day)\n"
+"for detail in quotations.detalle[:5]:  # Print first 5 for brevity\n"
+"    print(f\"{detail.codigo_moneda}: {detail.tipo_cotizacion}\")"
+msgstr ""
+"day = date(2024, 6, 12)  # también sirve un datetime o \"2024-06-12\"\n"
+"quotations = connector.cambiarias.quotations(day)\n"
+"for detail in quotations.detalle[:5]:  # sólo los primeros 5\n"
+"    print(f\"{detail.codigo_moneda}: {detail.tipo_cotizacion}\")"
+
+#: ../source/usage.rst:131
+msgid "To fetch the evolution of a specific currency:"
+msgstr "Para traer la evolución de una moneda:"
+
+#: ../source/usage.rst:133
+#, python-brace-format
+msgid ""
+"evolution = connector.cambiarias.series(\"USD\", date(2024, 6, 1), date(2024, 6, 30))"
+"\n"
+"for quotation in evolution[:5]:  # Print first 5 for brevity\n"
+"    print(f\"{quotation.fecha}: {quotation.detalle[0].tipo_cotizacion}\")"
+msgstr ""
+"evolution = connector.cambiarias.series(\"USD\", date(2024, 6, 1), date(2024, 6, 30))"
+"\n"
+"for quotation in evolution[:5]:  # sólo los primeros 5\n"
+"    print(f\"{quotation.fecha}: {quotation.detalle[0].tipo_cotizacion}\")"
+
+#: ../source/usage.rst:139
+msgid ""
+"Each quotation has two rates: ``tipo_cotizacion`` (pesos per unit) and ``tipo_pase`` "
+"(US dollars per unit). The API reports ``tipo_cotizacion`` as ``0`` for ARS, gold "
+"(XAU) and silver (XAG), and ``tipo_pase`` as ``0`` for USD itself and for ``REF`` "
+"(the Com. 3500 reference rate)."
+msgstr ""
+"Cada cotización trae dos valores: ``tipo_cotizacion`` (pesos por unidad) y "
+"``tipo_pase`` (dólares por unidad). La API informa ``tipo_cotizacion`` en ``0`` para "
+"ARS, oro (XAU) y plata (XAG), y ``tipo_pase`` en ``0`` para el propio USD y para "
+"``REF`` (el tipo de cambio de referencia de la Com. 3500)."
+
+#: ../source/usage.rst:144
+msgid "To get the evolution of a currency pair:"
+msgstr "Para traer la evolución de un par de monedas:"
+
+#: ../source/usage.rst:146
+#, python-brace-format
+msgid ""
+"for point in connector.cambiarias.pair(\"USD\", \"ARS\", days=7):\n"
+"    print(f\"{point['fecha']}: {point['tasa']:.2f}\")  # pesos per dollar"
+msgstr ""
+"for point in connector.cambiarias.pair(\"USD\", \"ARS\", days=7):\n"
+"    print(f\"{point['fecha']}: {point['tasa']:.2f}\")  # pesos por dólar"
+
+#: ../source/usage.rst:151
+msgid ""
+"``tasa`` follows the ``BASE/QUOTE`` convention: the amount of the quote currency for "
+"one unit of the base currency (``EUR/USD`` ~ 1.15 dollars per euro). The rate is "
+"computed through the dollar, so any currency with ``tipo_pase`` works (including ARS "
+"and XAU), and a pair against USD needs a single request. ``REF`` has no dollar rate "
+"and yields no points."
+msgstr ""
+"``tasa`` sigue la convención ``BASE/COTIZADA``: cuánto de la segunda moneda equivale "
+"a una unidad de la primera (``EUR/USD`` ~ 1,15 dólares por euro). Se calcula a través"
+" del dólar, así que sirve cualquier moneda con ``tipo_pase`` (incluidas ARS y XAU), y"
+" un par contra USD necesita una sola consulta. ``REF`` no tiene cotización en dólares"
+" y no devuelve datos."
+
+#: ../source/usage.rst:157
+msgid "Debtor Registry (Central de Deudores)"
+msgstr "Central de Deudores"
+
+#: ../source/usage.rst:159
+msgid ""
+"The debtor registry lives in ``connector.deudores``. To query current debts, "
+"historical debts and rejected checks by tax ID (CUIT/CUIL):"
+msgstr ""
+"La Central de Deudores está en ``connector.deudores``. Para consultar por CUIT/CUIL "
+"las deudas actuales, las históricas y los cheques rechazados:"
+
+#: ../source/usage.rst:162
+#, python-brace-format
+msgid ""
+"# Replace with a real CUIT/CUIL. One without records in the registry raises\n"
+"# BCRANotFoundError (see Error Handling below).\n"
+"tax_id = \"20123456789\"\n"
+"\n"
+"# Get current debts\n"
+"debtor = connector.deudores.debts(tax_id)\n"
+"print(f\"Debtor: {debtor.denominacion}\")\n"
+"for period in debtor.periodos:\n"
+"    for debt in period.entidades:\n"
+"        print(f\"- {debt.entidad}: situation {debt.situacion}, ${debt.monto}k\")\n"
+"\n"
+"# Get historical debts (last 24 months)\n"
+"history = connector.deudores.historical(tax_id)\n"
+"print(f\"Historical periods found: {len(history.periodos)}\")\n"
+"\n"
+"# Get rejected checks\n"
+"rejected = connector.deudores.rejected_checks(tax_id)\n"
+"for reason in rejected.causales:\n"
+"    print(f\"Reason: {reason.causal}\")\n"
+"    for entity in reason.entidades:\n"
+"        print(f\"  - Entity {entity.entidad}: {len(entity.detalle)} checks\")"
+msgstr ""
+"# Reemplazar por un CUIT/CUIL real. Uno sin registros en la Central da\n"
+"# BCRANotFoundError (ver Manejo de errores, más abajo).\n"
+"tax_id = \"20123456789\"\n"
+"\n"
+"# Deudas actuales\n"
+"debtor = connector.deudores.debts(tax_id)\n"
+"print(f\"Deudor: {debtor.denominacion}\")\n"
+"for period in debtor.periodos:\n"
+"    for debt in period.entidades:\n"
+"        print(f\"- {debt.entidad}: situación {debt.situacion}, ${debt.monto}k\")\n"
+"\n"
+"# Deudas históricas (últimos 24 meses)\n"
+"history = connector.deudores.historical(tax_id)\n"
+"print(f\"Períodos encontrados: {len(history.periodos)}\")\n"
+"\n"
+"# Cheques rechazados\n"
+"rejected = connector.deudores.rejected_checks(tax_id)\n"
+"for reason in rejected.causales:\n"
+"    print(f\"Causal: {reason.causal}\")\n"
+"    for entity in reason.entidades:\n"
+"        print(f\"  - Entidad {entity.entidad}: {len(entity.detalle)} cheques\")"
+
+#: ../source/usage.rst:186
+msgid "Each entity in ``debts()`` also says why the debtor has that classification:"
+msgstr "Cada entidad de ``debts()`` dice también por qué el deudor está en esa situación:"
+
+#: ../source/usage.rst:188
+msgid ""
+"``fecha_sit1``: since when the debtor is in situation 1 (normal) with the entity, or "
+"``None`` when the API doesn't report it."
+msgstr ""
+"``fecha_sit1``: desde cuándo está en situación 1 (normal) con la entidad, o ``None`` "
+"si la API no lo informa."
+
+#: ../source/usage.rst:190
+msgid ""
+"``dias_atraso_pago``: days of payment arrears. The BCRA reports them only for "
+"consumer or housing debt in a non-normal situation; otherwise ``None``."
+msgstr ""
+"``dias_atraso_pago``: días de atraso en el pago. El BCRA los informa sólo para deudas"
+" de consumo o vivienda en situación distinta de la normal; si no, ``None``."
+
+#: ../source/usage.rst:192
+msgid ""
+"``refinanciaciones``, ``recategorizacion_oblig``, ``situacion_juridica`` "
+"(reorganization, court-ordered collection or bankruptcy) and "
+"``irrec_disposicion_tecnica``: flags, ``False`` when not set."
+msgstr ""
+"``refinanciaciones``, ``recategorizacion_oblig``, ``situacion_juridica`` (concordato,"
+" concurso preventivo, gestión judicial o quiebra) e ``irrec_disposicion_tecnica``: "
+"indicadores, en ``False`` cuando no corresponden."
+
+#: ../source/usage.rst:196
+#, python-brace-format
+msgid ""
+"for debt in debtor.periodos[0].entidades:\n"
+"    if debt.situacion_juridica:\n"
+"        print(f\"{debt.entidad}: reorganization, bankruptcy or in court\")\n"
+"    elif debt.refinanciaciones:\n"
+"        print(f\"{debt.entidad}: situation {debt.situacion}, refinanced\")"
+msgstr ""
+"for debt in debtor.periodos[0].entidades:\n"
+"    if debt.situacion_juridica:\n"
+"        print(f\"{debt.entidad}: concurso, quiebra o gestión judicial\")\n"
+"    elif debt.refinanciaciones:\n"
+"        print(f\"{debt.entidad}: situación {debt.situacion}, refinanciada\")"
+
+#: ../source/usage.rst:204
+msgid ""
+"``historical()`` doesn't return these fields: in its entities they keep their "
+"defaults. To follow them over time, store them from ``debts()`` every month."
+msgstr ""
+"``historical()`` no devuelve estos campos: en sus entidades quedan con el valor por "
+"defecto. Para seguirlos en el tiempo, guardá los de ``debts()`` todos los meses."
+
+#: ../source/usage.rst:208
+msgid "Bank Products (Régimen de Transparencia)"
+msgstr "Productos de los bancos (Régimen de Transparencia)"
+
+#: ../source/usage.rst:210
+msgid ""
+"``connector.transparencia`` returns the conditions each entity reports for its "
+"products: ``savings_accounts()``, ``packages()``, ``time_deposits()``, "
+"``personal_loans()``, ``mortgages()``, ``pledge_loans()`` and ``credit_cards()``."
+msgstr ""
+"``connector.transparencia`` devuelve las condiciones que cada entidad informa de sus "
+"productos: ``savings_accounts()`` (cajas de ahorro), ``packages()`` (paquetes), "
+"``time_deposits()`` (plazos fijos), ``personal_loans()`` (préstamos personales), "
+"``mortgages()`` (hipotecarios), ``pledge_loans()`` (prendarios) y ``credit_cards()`` "
+"(tarjetas de crédito)."
+
+#: ../source/usage.rst:214
+msgid ""
+"# Every entity\n"
+"for deposit in connector.transparencia.time_deposits():\n"
+"    print(deposit.descripcion_entidad, deposit.tasa_efectiva_anual_minima)\n"
+"\n"
+"# Only one, by its code (see connector.cheques.entities())\n"
+"loans = connector.transparencia.personal_loans(11)\n"
+"\n"
+"# As a DataFrame\n"
+"df = connector.transparencia.credit_cards().to_dataframe()"
+msgstr ""
+"# Todas las entidades\n"
+"for deposit in connector.transparencia.time_deposits():\n"
+"    print(deposit.descripcion_entidad, deposit.tasa_efectiva_anual_minima)\n"
+"\n"
+"# Una sola, por su código (ver connector.cheques.entities())\n"
+"loans = connector.transparencia.personal_loans(11)\n"
+"\n"
+"# Como DataFrame\n"
+"df = connector.transparencia.credit_cards().to_dataframe()"
+
+#: ../source/usage.rst:226
+msgid ""
+"An entity that doesn't report the product raises ``BCRANotFoundError``. Any field "
+"other than the entity may be ``None``, and each entity updates its data on its own: "
+"some rows are years old, so check ``fecha_informacion`` before comparing."
+msgstr ""
+"Una entidad que no informa el producto da ``BCRANotFoundError``. Cualquier campo "
+"puede ser ``None``, salvo los de la entidad. Cada una actualiza sus datos por su "
+"cuenta y algunas filas tienen años: mirá ``fecha_informacion`` antes de comparar."
+
+#: ../source/usage.rst:231
+msgid "Foreign Exchange Market (Sector Externo)"
+msgstr "Mercado de cambios (Sector Externo)"
+
+#: ../source/usage.rst:233
+msgid ""
+"``connector.sector_externo`` returns the foreign exchange market of a month, since "
+"January 2003, as a tree of concepts. The month is a ``date``, ``\"2026-09\"`` or "
+"``\"202609\"``."
+msgstr ""
+"``connector.sector_externo`` devuelve el mercado de cambios de un mes, desde enero de"
+" 2003, como un árbol de conceptos. El mes es un ``date``, ``\"2026-09\"`` o "
+"``\"202609\"``."
+
+#: ../source/usage.rst:236
+msgid ""
+"balance = connector.sector_externo.balance(\"2026-09\")\n"
+"if balance.has_data:\n"
+"    for concept in balance.conceptos:\n"
+"        print(concept.descripcion, concept.monto)\n"
+"    goods = balance.find(1014)            # one concept, by its code\n"
+"    df = balance.to_dataframe()           # one row per concept\n"
+"\n"
+"market = connector.sector_externo.market(\"2026-09\")\n"
+"sectors = connector.sector_externo.sectors(\"2026-09\", codigo_sector=10)"
+msgstr ""
+"balance = connector.sector_externo.balance(\"2026-09\")\n"
+"if balance.has_data:\n"
+"    for concept in balance.conceptos:\n"
+"        print(concept.descripcion, concept.monto)\n"
+"    goods = balance.find(1014)            # un concepto, por su código\n"
+"    df = balance.to_dataframe()           # una fila por concepto\n"
+"\n"
+"market = connector.sector_externo.market(\"2026-09\")\n"
+"sectors = connector.sector_externo.sectors(\"2026-09\", codigo_sector=10)"
+
+#: ../source/usage.rst:248
+msgid ""
+"``concepts()`` and ``sector_list()`` return the catalogs of codes. Before using the "
+"amounts:"
+msgstr ""
+"``concepts()`` y ``sector_list()`` devuelven los catálogos de códigos. Antes de usar "
+"los montos:"
+
+#: ../source/usage.rst:250
+msgid ""
+"**Units:** millions of dollars in ``market()`` and ``balance()``, dollars in "
+"``sectors()``."
+msgstr ""
+"**Unidades:** millones de dólares en ``market()`` y ``balance()``, dólares en "
+"``sectors()``."
+
+#: ../source/usage.rst:251
+msgid ""
+"**Signs:** the outflows are negative in ``market()`` and ``sectors()``, and positive "
+"in ``balance()``."
+msgstr ""
+"**Signos:** las salidas son negativas en ``market()`` y ``sectors()``, y positivas en"
+" ``balance()``."
+
+#: ../source/usage.rst:253
+msgid ""
+"**Totals:** the amount of a parent already takes its children into account, and "
+"sector 0 is the total of the others. Don't add up a whole column."
+msgstr ""
+"**Totales:** el monto de un concepto ya incluye a los que tiene debajo, y el sector 0"
+" es el total de los demás. No sumes la columna entera."
+
+#: ../source/usage.rst:255
+msgid ""
+"**Unpublished months:** the API doesn't fail, it answers with zeros or with nothing. "
+"``has_data`` is ``False`` and the connector logs a warning."
+msgstr ""
+"**Meses sin publicar:** la API no falla, responde con ceros o sin datos. ``has_data``"
+" es ``False`` y el conector registra una advertencia."
+
+#: ../source/usage.rst:259
+msgid "DataFrame Conversion"
+msgstr "Conversión a DataFrame"
+
+#: ../source/usage.rst:261
+msgid ""
+"Most data models include a ``to_dataframe()`` method for easy integration with data "
+"analysis workflows. This requires ``pandas`` to be installed (``pip install \"bcra-"
+"connector[pandas]\"``)."
+msgstr ""
+"La mayoría de los modelos tiene un método ``to_dataframe()``, para usarlos fácil en "
+"un análisis de datos. Necesita ``pandas`` (``pip install \"bcra-"
+"connector[pandas]\"``)."
+
+#: ../source/usage.rst:265
+msgid "A ``Page`` converts itself, one row per result; single objects convert themselves too:"
+msgstr ""
+"Un ``Page`` se convierte entero, con una fila por resultado; los objetos sueltos "
+"también se convierten:"
+
+#: ../source/usage.rst:267
+msgid ""
+"# Convert the catalog of principal variables to a DataFrame\n"
+"df_vars = connector.monetarias.list().to_dataframe()\n"
+"\n"
+"# Convert a debtor's debts to a DataFrame\n"
+"debtor = connector.deudores.debts(tax_id)\n"
+"df_debts = debtor.to_dataframe()\n"
+"\n"
+"# Convert Rejected Checks to DataFrame\n"
+"rejected = connector.deudores.rejected_checks(tax_id)\n"
+"df_checks = rejected.to_dataframe()"
+msgstr ""
+"# El catálogo de principales variables\n"
+"df_vars = connector.monetarias.list().to_dataframe()\n"
+"\n"
+"# Las deudas de un deudor\n"
+"debtor = connector.deudores.debts(tax_id)\n"
+"df_debts = debtor.to_dataframe()\n"
+"\n"
+"# Los cheques rechazados\n"
+"rejected = connector.deudores.rejected_checks(tax_id)\n"
+"df_checks = rejected.to_dataframe()"
+
+#: ../source/usage.rst:280
+msgid ""
+"For any other list of models — a slice of a page, a filtered selection, models you "
+"collected yourself — the package-level ``to_dataframe()`` does the same:"
+msgstr ""
+"Para cualquier otra lista de modelos (una parte de una página, una selección "
+"filtrada, modelos que juntaste vos), la función ``to_dataframe()`` del paquete hace "
+"lo mismo:"
+
+#: ../source/usage.rst:283
+msgid ""
+"from bcra_connector import to_dataframe\n"
+"\n"
+"catalog = connector.monetarias.list()\n"
+"df = to_dataframe(v for v in catalog if v.moneda == \"USD\")"
+msgstr ""
+"from bcra_connector import to_dataframe\n"
+"\n"
+"catalog = connector.monetarias.list()\n"
+"df = to_dataframe(v for v in catalog if v.moneda == \"USD\")"
+
+#: ../source/usage.rst:290
+msgid ""
+"Date columns come out as ``datetime64[ns]``, whichever call built the frame, so the "
+"usual time-series work needs no conversion first:"
+msgstr ""
+"Las columnas de fechas salen como ``datetime64[ns]``, sin importar qué llamada armó "
+"el DataFrame, así que se puede trabajar con series de tiempo sin convertir nada "
+"antes:"
+
+#: ../source/usage.rst:293
+msgid ""
+"# monetarias.series() answers with a page of one series, whose detalle holds the\n"
+"# data points: convert the series itself to get one row per point.\n"
+"df = connector.monetarias.series(1, desde=\"2024-01-01\")[0].to_dataframe()\n"
+"\n"
+"monthly = df.set_index(\"fecha\")[\"valor\"].resample(\"ME\").mean()\n"
+"df[\"month\"] = df[\"fecha\"].dt.month"
+msgstr ""
+"# monetarias.series() responde una página con una serie, que tiene los datos en\n"
+"# detalle: convertir la serie misma da una fila por dato.\n"
+"df = connector.monetarias.series(1, desde=\"2024-01-01\")[0].to_dataframe()\n"
+"\n"
+"monthly = df.set_index(\"fecha\")[\"valor\"].resample(\"ME\").mean()\n"
+"df[\"month\"] = df[\"fecha\"].dt.month"
+
+#: ../source/usage.rst:303
+msgid "Statistics over a series"
+msgstr "Estadísticas de una serie"
+
+#: ../source/usage.rst:305
+msgid ""
+"The library computes no statistics: that is not a connector's job, and doing it in "
+"pandas makes explicit what is being computed. ``generate_variable_report()`` and "
+"``get_variable_correlation()`` existed until 1.0; these are the equivalents."
+msgstr ""
+"La biblioteca no calcula estadísticas: no es tarea de un conector, y hacerlo en "
+"pandas deja a la vista qué se calcula. ``generate_variable_report()`` y "
+"``get_variable_correlation()`` existieron hasta la 1.0; éstos son los equivalentes."
+
+#: ../source/usage.rst:309
+msgid "A summary of a series is one call:"
+msgstr "El resumen de una serie es una sola llamada:"
+
+#: ../source/usage.rst:311
+msgid ""
+"df = connector.monetarias.series(1, desde=\"2024-01-01\")[0].to_dataframe()\n"
+"\n"
+"df[\"valor\"].describe()          # count, mean, std, min, quartiles, max\n"
+"df[\"valor\"].iloc[-1]            # latest value\n"
+"df[\"valor\"].pct_change().iloc[-1] * 100"
+msgstr ""
+"df = connector.monetarias.series(1, desde=\"2024-01-01\")[0].to_dataframe()\n"
+"\n"
+"df[\"valor\"].describe()          # cantidad, media, desvío, mínimo, cuartiles, "
+"máximo\n"
+"df[\"valor\"].iloc[-1]            # último valor\n"
+"df[\"valor\"].pct_change().iloc[-1] * 100"
+
+#: ../source/usage.rst:319
+msgid ""
+"Note that ``describe()`` reports the *sample* standard deviation, while the old "
+"report used the population one (``std_dev``); ``df[\"valor\"].std(ddof=0)`` is that "
+"number."
+msgstr ""
+"``describe()`` da el desvío estándar *muestral*, mientras que el reporte anterior "
+"usaba el poblacional (``std_dev``); ese número es ``df[\"valor\"].std(ddof=0)``."
+
+#: ../source/usage.rst:322
+msgid ""
+"For a correlation, align the two series on their dates first — which is the step that"
+" decides what the number means:"
+msgstr ""
+"Para una correlación, primero alineá las dos series por fecha, que es el paso que "
+"define qué significa el número:"
+
+#: ../source/usage.rst:325
+msgid ""
+"from bcra_connector import to_dataframe\n"
+"\n"
+"a = connector.monetarias.series(1, desde=\"2024-01-01\")[0].to_dataframe()\n"
+"b = connector.monetarias.series(4, desde=\"2024-01-01\")[0].to_dataframe()\n"
+"paired = a.set_index(\"fecha\")[\"valor\"].to_frame(\"a\").join(\n"
+"    b.set_index(\"fecha\")[\"valor\"].to_frame(\"b\"), how=\"inner\"\n"
+")\n"
+"\n"
+"paired.corr()                       # levels: both carry a trend\n"
+"paired.pct_change().dropna().corr()  # returns, usually what you want"
+msgstr ""
+"from bcra_connector import to_dataframe\n"
+"\n"
+"a = connector.monetarias.series(1, desde=\"2024-01-01\")[0].to_dataframe()\n"
+"b = connector.monetarias.series(4, desde=\"2024-01-01\")[0].to_dataframe()\n"
+"paired = a.set_index(\"fecha\")[\"valor\"].to_frame(\"a\").join(\n"
+"    b.set_index(\"fecha\")[\"valor\"].to_frame(\"b\"), how=\"inner\"\n"
+")\n"
+"\n"
+"paired.corr()                       # niveles: los dos tienen tendencia\n"
+"paired.pct_change().dropna().corr()  # variaciones, lo que se suele buscar"
+
+#: ../source/usage.rst:339
+msgid "Paged results"
+msgstr "Resultados paginados"
+
+#: ../source/usage.rst:341
+msgid ""
+"Every endpoint that returns more than one row answers with a "
+":class:`~bcra_connector.Page`. It behaves like the list it replaced — iterate it, "
+"take its length, index it, slice it, compare it to a list — and it also carries what "
+"the API reported about the result set:"
+msgstr ""
+"Toda consulta que devuelve más de una fila responde con un "
+":class:`~bcra_connector.Page`. Se comporta como una lista: se puede recorrer, medir, "
+"indexar, cortar y comparar con otra lista. Además trae lo que la API informó sobre el"
+" resultado:"
+
+#: ../source/usage.rst:346
+msgid ""
+"page = connector.cambiarias.series(\"USD\", limit=50)\n"
+"\n"
+"for quotation in page:          # iterate, as with a list\n"
+"    ...\n"
+"first = page[0]                 # index\n"
+"recent = page[:10]              # slice (a plain list)\n"
+"\n"
+"page.count                      # total results the endpoint reported\n"
+"page.offset                     # where this page starts\n"
+"page.limit                      # page size that was asked for\n"
+"page.has_more                   # whether there is anything past this page"
+msgstr ""
+"page = connector.cambiarias.series(\"USD\", limit=50)\n"
+"\n"
+"for quotation in page:          # recorrer, como una lista\n"
+"    ...\n"
+"first = page[0]                 # indexar\n"
+"recent = page[:10]              # cortar (da una lista común)\n"
+"\n"
+"page.count                      # total que informó la API\n"
+"page.offset                     # dónde empieza esta página\n"
+"page.limit                      # tamaño de página pedido\n"
+"page.has_more                   # si hay algo después de esta página"
+
+#: ../source/usage.rst:360
+msgid ""
+"``count`` is the total the endpoint reported, which is not always the length of the "
+"page: the helpers that walk the whole range (``monetarias.list()``, "
+"``monetarias.history()``, ``cambiarias.evolution()``) already return every row, so "
+"for them ``has_more`` is ``False``. When an endpoint reports nothing usable, "
+"``count`` is ``None`` and ``has_more`` is ``False``."
+msgstr ""
+"``count`` es el total que informó la API, que no siempre es el largo de la página: "
+"los métodos que recorren todo el rango (``monetarias.list()``, "
+"``monetarias.history()``, ``cambiarias.evolution()``) ya devuelven todas las filas, "
+"así que en ellos ``has_more`` es ``False``. Si la API no informa nada útil, ``count``"
+" es ``None`` y ``has_more`` es ``False``."
+
+#: ../source/usage.rst:366
+msgid ""
+"In ``monetarias.series()`` a row is not one result: ``count`` and ``offset`` are data"
+" points, while the page holds groups of them, so ``len(page)`` is usually 1. There "
+"``page.received`` is the number of data points the page brought (elsewhere it is "
+"``None``), and it is what to advance by:"
+msgstr ""
+"En ``monetarias.series()`` una fila no es un resultado: ``count`` y ``offset`` "
+"cuentan datos, y la página trae grupos de datos, así que ``len(page)`` suele ser 1. "
+"Ahí ``page.received`` es la cantidad de datos que trajo la página (en los demás casos"
+" es ``None``), y es lo que hay que avanzar:"
+
+#: ../source/usage.rst:371
+msgid ""
+"offset = 0\n"
+"while True:\n"
+"    page = connector.monetarias.series(1, desde=\"1996-01-01\", limit=3000, "
+"offset=offset)\n"
+"    for group in page:\n"
+"        for point in group.detalle:\n"
+"            ...\n"
+"    if not page.has_more:\n"
+"        break\n"
+"    offset += page.received"
+msgstr ""
+"offset = 0\n"
+"while True:\n"
+"    page = connector.monetarias.series(1, desde=\"1996-01-01\", limit=3000, "
+"offset=offset)\n"
+"    for group in page:\n"
+"        for point in group.detalle:\n"
+"            ...\n"
+"    if not page.has_more:\n"
+"        break\n"
+"    offset += page.received"
+
+#: ../source/usage.rst:384
+msgid "Error Handling"
+msgstr "Manejo de errores"
+
+#: ../source/usage.rst:386
+msgid ""
+"Every API failure raises ``BCRAApiError`` or one of its subclasses, so catching "
+"``BCRAApiError`` handles all of them. The subclasses and the ``status_code`` "
+"attribute (``None`` when there was no HTTP response, e.g. a timeout) let you react to"
+" specific outcomes without parsing messages:"
+msgstr ""
+"Toda falla de la API lanza ``BCRAApiError`` o una de sus subclases, así que con "
+"capturar ``BCRAApiError`` alcanza para todas. Las subclases y el atributo "
+"``status_code`` (``None`` si no hubo respuesta HTTP, por ejemplo si se agotó el "
+"tiempo) permiten reaccionar a cada caso sin leer el mensaje:"
+
+#: ../source/usage.rst:391
+msgid "``BCRANotFoundError``: HTTP 404 (unknown variable, CUIT without data, unknown entity)."
+msgstr ""
+"``BCRANotFoundError``: HTTP 404 (variable inexistente, CUIT sin datos, entidad "
+"inexistente)."
+
+#: ../source/usage.rst:392
+msgid "``BCRARateLimitError``: HTTP 429 that persisted after the retries."
+msgstr "``BCRARateLimitError``: HTTP 429 que siguió después de los reintentos."
+
+#: ../source/usage.rst:393
+msgid "``BCRAServerError``: HTTP 5xx that persisted after the retries."
+msgstr "``BCRAServerError``: HTTP 5xx que siguió después de los reintentos."
+
+#: ../source/usage.rst:395
+msgid ""
+"Invalid arguments raise ``ValueError`` instead: a negative ``days``, a CUIT that "
+"isn't 11 digits, or an entity name in ``cheques.is_reported()`` that matches no "
+"entity or several."
+msgstr ""
+"Los argumentos inválidos dan ``ValueError``: un ``days`` negativo, un CUIT que no "
+"tiene 11 dígitos, o un nombre de entidad en ``cheques.is_reported()`` que no coincide"
+" con ninguna o coincide con varias."
+
+#: ../source/usage.rst:399
+#, python-brace-format
+msgid ""
+"from bcra_connector import (\n"
+"    BCRAApiError,\n"
+"    BCRAConnector,\n"
+"    BCRANotFoundError,\n"
+"    BCRAServerError,\n"
+")\n"
+"\n"
+"connector = BCRAConnector()\n"
+"try:\n"
+"    debtor = connector.deudores.debts(\"20123456789\")\n"
+"except BCRANotFoundError:\n"
+"    debtor = None  # No data for this tax ID\n"
+"except BCRAServerError as e:\n"
+"    print(f\"BCRA unavailable (HTTP {e.status_code}), try again later\")\n"
+"except BCRAApiError as e:\n"
+"    print(f\"Request failed: {e}\")"
+msgstr ""
+"from bcra_connector import (\n"
+"    BCRAApiError,\n"
+"    BCRAConnector,\n"
+"    BCRANotFoundError,\n"
+"    BCRAServerError,\n"
+")\n"
+"\n"
+"connector = BCRAConnector()\n"
+"try:\n"
+"    debtor = connector.deudores.debts(\"20123456789\")\n"
+"except BCRANotFoundError:\n"
+"    debtor = None  # no hay datos de este CUIT\n"
+"except BCRAServerError as e:\n"
+"    print(f\"El BCRA no responde (HTTP {e.status_code}), probá más tarde\")\n"
+"except BCRAApiError as e:\n"
+"    print(f\"Falló la consulta: {e}\")"
+
+#: ../source/usage.rst:418
+msgid ""
+"Error messages mask CUIT/CUIL numbers (``30********2``), so they are safe to log or "
+"send to an error tracker. For the same reason the underlying ``requests`` exception "
+"is not chained to them: its message has the full URL. ``status_code`` and the "
+"exception class tell you what happened."
+msgstr ""
+"Los mensajes de error enmascaran los CUIT/CUIL (``30********2``), así que se pueden "
+"registrar o mandar a un sistema de seguimiento de errores. Por la misma razón, la "
+"excepción original de ``requests`` no viene encadenada: su mensaje tiene la URL "
+"completa. ``status_code`` y la clase de la excepción dicen qué pasó."
+
+#: ../source/usage.rst:424
+msgid "Advanced Usage"
+msgstr "Uso avanzado"
+
+#: ../source/usage.rst:426
+msgid ""
+"For more advanced usage examples, including error handling, different configurations,"
+" and data visualization, please refer to the :doc:`examples` section."
+msgstr ""
+"Para casos más avanzados, como el manejo de errores, otras configuraciones y "
+"gráficos, ver los :doc:`examples`."

@@ -1,0 +1,230 @@
+# Spanish translations for bcra-connector.
+# Copyright (C) 2026 Pablo Peitsch
+# This file is distributed under the same license as the bcra-connector project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: bcra-connector VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 04:35-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../source/installation.rst:2
+msgid "Installation Guide"
+msgstr "Instalación"
+
+#: ../source/installation.rst:4
+msgid ""
+"This guide provides detailed instructions for installing the BCRA API Connector using"
+" various methods."
+msgstr "Esta guía explica las distintas formas de instalar BCRA API Connector."
+
+#: ../source/installation.rst:7
+msgid "Prerequisites"
+msgstr "Requisitos"
+
+#: ../source/installation.rst:9
+msgid "Python 3.10 or higher"
+msgstr "Python 3.10 o posterior"
+
+#: ../source/installation.rst:10
+msgid "pip (Python package installer)"
+msgstr "pip (el instalador de paquetes de Python)"
+
+#: ../source/installation.rst:13
+msgid "Quick Installation"
+msgstr "Instalación rápida"
+
+#: ../source/installation.rst:15
+msgid "For most users, installing via pip is the simplest method:"
+msgstr "Para la mayoría, lo más simple es instalarlo con pip:"
+
+#: ../source/installation.rst:17 ../source/installation.rst:78
+msgid "pip install bcra-connector"
+msgstr "pip install bcra-connector"
+
+#: ../source/installation.rst:21
+msgid ""
+"This command will install the BCRA API Connector and its required dependencies "
+"(``requests`` and ``urllib3``). One optional feature has its own extra:"
+msgstr ""
+"Este comando instala BCRA API Connector y sus dependencias (``requests`` y "
+"``urllib3``). Hay una función opcional con su propio extra:"
+
+#: ../source/installation.rst:24
+msgid ""
+"# DataFrame conversion (to_dataframe)\n"
+"pip install \"bcra-connector[pandas]\""
+msgstr ""
+"# Conversión a DataFrame (to_dataframe)\n"
+"pip install \"bcra-connector[pandas]\""
+
+#: ../source/installation.rst:30
+msgid "Installation for Development"
+msgstr "Instalación para desarrollo"
+
+#: ../source/installation.rst:32
+msgid ""
+"If you're planning to contribute to the BCRA API Connector or need the latest "
+"development version, you can install directly from the GitHub repository:"
+msgstr ""
+"Si vas a contribuir a BCRA API Connector o necesitás la última versión en desarrollo,"
+" podés instalarlo directamente desde el repositorio de GitHub:"
+
+#: ../source/installation.rst:34
+msgid "pip install git+https://github.com/PPeitsch/bcra-connector.git"
+msgstr "pip install git+https://github.com/PPeitsch/bcra-connector.git"
+
+#: ../source/installation.rst:39
+msgid "Manual Installation"
+msgstr "Instalación manual"
+
+#: ../source/installation.rst:41
+msgid "To install from the source code:"
+msgstr "Para instalarlo desde el código fuente:"
+
+#: ../source/installation.rst:43
+msgid ""
+"Download the source code from the `BCRA API Connector repository "
+"<https://github.com/PPeitsch/bcra-connector>`_."
+msgstr ""
+"Bajá el código fuente del `repositorio de BCRA API Connector "
+"<https://github.com/PPeitsch/bcra-connector>`_."
+
+#: ../source/installation.rst:44
+msgid "Navigate to the downloaded directory."
+msgstr "Entrá a la carpeta descargada."
+
+#: ../source/installation.rst:45
+msgid "Run the following command:"
+msgstr "Corré este comando:"
+
+#: ../source/installation.rst:47
+msgid "pip install ."
+msgstr "pip install ."
+
+#: ../source/installation.rst:52
+msgid "Installation in a Virtual Environment"
+msgstr "Instalación en un entorno virtual"
+
+#: ../source/installation.rst:54
+msgid ""
+"It's often recommended to install Python packages in a virtual environment to avoid "
+"conflicts with other projects or system-wide packages:"
+msgstr ""
+"Conviene instalar los paquetes de Python en un entorno virtual, para que no choquen "
+"con otros proyectos ni con los del sistema:"
+
+#: ../source/installation.rst:56
+msgid "Create a virtual environment:"
+msgstr "Creá un entorno virtual:"
+
+#: ../source/installation.rst:58
+msgid "python -m venv bcra_env"
+msgstr "python -m venv bcra_env"
+
+#: ../source/installation.rst:62
+msgid "Activate the virtual environment:"
+msgstr "Activá el entorno virtual:"
+
+#: ../source/installation.rst:64
+msgid "On Windows:"
+msgstr "En Windows:"
+
+#: ../source/installation.rst:66
+msgid "bcra_env\\Scripts\\activate"
+msgstr "bcra_env\\Scripts\\activate"
+
+#: ../source/installation.rst:70
+msgid "On macOS and Linux:"
+msgstr "En macOS y Linux:"
+
+#: ../source/installation.rst:72
+msgid "source bcra_env/bin/activate"
+msgstr "source bcra_env/bin/activate"
+
+#: ../source/installation.rst:76
+msgid "Install the BCRA API Connector:"
+msgstr "Instalá BCRA API Connector:"
+
+#: ../source/installation.rst:83
+msgid "Verifying the Installation"
+msgstr "Verificar la instalación"
+
+#: ../source/installation.rst:85
+msgid ""
+"After installation, you can verify that BCRA API Connector is correctly installed by "
+"running:"
+msgstr "Después de instalarlo, podés verificar que BCRA API Connector haya quedado bien con:"
+
+#: ../source/installation.rst:87
+msgid ""
+"import bcra_connector\n"
+"print(bcra_connector.__version__)"
+msgstr ""
+"import bcra_connector\n"
+"print(bcra_connector.__version__)"
+
+#: ../source/installation.rst:92
+msgid "This should print the version number of the installed BCRA API Connector."
+msgstr "Tiene que mostrar el número de la versión instalada de BCRA API Connector."
+
+#: ../source/installation.rst:95
+msgid "Dependencies"
+msgstr "Dependencias"
+
+#: ../source/installation.rst:97
+msgid "The BCRA API Connector requires only:"
+msgstr "BCRA API Connector sólo necesita:"
+
+#: ../source/installation.rst:99
+msgid "``requests>=2.33.0,<3.0.0``"
+msgstr "``requests>=2.33.0,<3.0.0``"
+
+#: ../source/installation.rst:100
+msgid "``urllib3>=2.2.1,<3.0.0``"
+msgstr "``urllib3>=2.2.1,<3.0.0``"
+
+#: ../source/installation.rst:102
+msgid ""
+"Both are installed automatically by pip. The only optional extra is ``[pandas]``, for"
+" ``to_dataframe()``. The ``[analytics]`` extra is gone: it installed ``numpy`` for "
+"the correlation helper, which the library no longer provides."
+msgstr ""
+"pip instala las dos automáticamente. El único extra opcional es ``[pandas]``, para "
+"``to_dataframe()``. El extra ``[analytics]`` ya no existe: instalaba ``numpy`` para "
+"el cálculo de correlaciones, que la biblioteca dejó de incluir."
+
+#: ../source/installation.rst:107
+msgid "Troubleshooting"
+msgstr "Problemas"
+
+#: ../source/installation.rst:109
+msgid ""
+"If you encounter any issues during installation, please open an issue on our `BCRA "
+"API Connector issues page <https://github.com/PPeitsch/bcra-connector/issues>`_."
+msgstr ""
+"Si tenés algún problema con la instalación, abrí un issue en la `página de issues de "
+"BCRA API Connector <https://github.com/PPeitsch/bcra-connector/issues>`_."
+
+#: ../source/installation.rst:112
+msgid "Next Steps"
+msgstr "Cómo seguir"
+
+#: ../source/installation.rst:114
+msgid ""
+"Now that you have BCRA API Connector installed, you're ready to start fetching "
+"economic data! Head over to the :doc:`usage` guide to learn how to use the library."
+msgstr ""
+"Con BCRA API Connector instalado, ya podés consultar datos económicos. La guía de "
+":doc:`usage` explica cómo usar la biblioteca."
