@@ -7,7 +7,7 @@ methods, automatically generated from the source code.
 BCRAConnector
 -------------
 
-The facade: configuration, lifecycle and the four domain clients below. Every call
+The facade: configuration, lifecycle and the domain clients below. Every call
 goes through one of the clients.
 
 .. automodule:: src.bcra_connector.bcra_connector
@@ -61,48 +61,48 @@ Exceptions
    :members:
    :show-inheritance:
 
-Principales Variables (Monetarias v4.0)
----------------------------------------
+Monetary Series (Estadísticas Monetarias)
+-----------------------------------------
 
 .. automodule:: src.bcra_connector.principales_variables.principales_variables
    :members:
    :undoc-members:
    :show-inheritance:
 
-Cheques
--------
+Reported Checks (Cheques Denunciados)
+-------------------------------------
 
 .. automodule:: src.bcra_connector.cheques.cheques
    :members:
    :undoc-members:
    :show-inheritance:
 
-Estadísticas Cambiarias
------------------------
+Exchange Rates (Estadísticas Cambiarias)
+----------------------------------------
 
 .. automodule:: src.bcra_connector.estadisticas_cambiarias.estadisticas_cambiarias
    :members:
    :undoc-members:
    :show-inheritance:
 
-Central de Deudores
--------------------
+Debtor Registry (Central de Deudores)
+-------------------------------------
 
 .. automodule:: src.bcra_connector.central_deudores.central_deudores
    :members:
    :undoc-members:
    :show-inheritance:
 
-Régimen de Transparencia
-------------------------
+Bank Products (Régimen de Transparencia)
+----------------------------------------
 
 .. automodule:: src.bcra_connector.transparencia.transparencia
    :members:
    :undoc-members:
    :show-inheritance:
 
-Sector Externo
---------------
+Foreign Exchange Market (Sector Externo)
+----------------------------------------
 
 .. automodule:: src.bcra_connector.sector_externo.sector_externo
    :members:

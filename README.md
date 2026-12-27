@@ -8,7 +8,7 @@
 **English** | [Español](https://github.com/PPeitsch/bcra-connector/blob/main/README.es.md)
 
 Python client for the public APIs of Argentina's Central Bank (BCRA): exchange rates, monetary
-series, the Central de Deudores (debtor registry) and reported cheques. No token or sign-up needed.
+series, the debtor registry, reported checks and what each bank offers. No token or sign-up needed.
 
 ```bash
 pip install bcra-connector
@@ -30,29 +30,33 @@ print(bcra.monetarias.history("Reservas internacionales", days=30)[0])
 
 ## What you can query
 
-| BCRA API | Client | For example |
-|---|---|---|
-| Estadísticas Monetarias v4.0 | `bcra.monetarias` | reserves, inflation, interest rates, monetary base: over 4,000 series |
-| Estadísticas Cambiarias v1.0 | `bcra.cambiarias` | official exchange rates, by date, currency or pair |
-| Central de Deudores v1.0 | `bcra.deudores` | debts, 24-month history and rejected cheques of a CUIT/CUIL |
-| Cheques Denunciados v1.0 | `bcra.cheques` | whether a cheque was reported as lost, stolen or altered |
-| Régimen de Transparencia v1.0 | `bcra.transparencia` | what each bank offers: time deposit rates, loans, credit cards, packages |
-| Sector Externo v1.0 | `bcra.sector_externo` | the foreign exchange market by month since 2003, by concept and sector |
+| What | Client | For example | BCRA's name for the API |
+|---|---|---|---|
+| Monetary series | `bcra.monetarias` | reserves, inflation, interest rates, monetary base: over 4,000 series | Estadísticas Monetarias v4.0 |
+| Exchange rates | `bcra.cambiarias` | official rates, by date, currency or pair | Estadísticas Cambiarias v1.0 |
+| Debtor registry | `bcra.deudores` | debts, 24-month history and rejected checks of a tax ID (CUIT/CUIL) | Central de Deudores v1.0 |
+| Reported checks | `bcra.cheques` | whether a check was reported as lost, stolen or altered | Cheques Denunciados v1.0 |
+| Bank products | `bcra.transparencia` | what each bank offers: time deposit rates, loans, credit cards, packages | Régimen de Transparencia v1.0 |
+| Foreign exchange market | `bcra.sector_externo` | the market by month since 2003, by concept and sector | Sector Externo v1.0 |
+
+Methods are in English. The clients and the fields of the results keep the names the BCRA gives them, in
+Spanish, so they match its documentation.
 
 ## Examples
 
-**Debts of a CUIT in the Central de Deudores**, by bank and with their classification (1 is normal, 5 is
+**Debts of a person or company**, by tax ID (CUIT/CUIL), with each bank's classification (1 is normal, 5 is
 irrecoverable):
 
 ```python
-deudor = bcra.deudores.debts("30-12345678-1")  # dashes are optional
+debtor = bcra.deudores.debts("30-12345678-1")  # dashes are optional
 
-print(deudor.denominacion)
-for deuda in deudor.periodos[0].entidades:
-    print(deuda.entidad, deuda.situacion, deuda.monto)  # thousands of pesos
+print(debtor.denominacion)  # name
+for debt in debtor.periodos[0].entidades:
+    # bank, classification, amount in thousands of pesos
+    print(debt.entidad, debt.situacion, debt.monto)
 
 # BCRANotFoundError if the CUIT has none
-cheques = bcra.deudores.rejected_checks("30-12345678-1")
+checks = bcra.deudores.rejected_checks("30-12345678-1")
 ```
 
 **A whole series as a pandas DataFrame** (`pip install "bcra-connector[pandas]"`):
@@ -67,11 +71,12 @@ df = bcra.monetarias.history("Reservas internacionales", days=30).to_dataframe()
 **Time deposit rates, by bank**
 
 ```python
-for pf in bcra.transparencia.time_deposits():
-    print(pf.descripcion_entidad, pf.nombre_completo, pf.tasa_efectiva_anual_minima, pf.fecha_informacion)
+for deposit in bcra.transparencia.time_deposits():
+    # bank, effective annual rate (%), date the bank last updated it
+    print(deposit.descripcion_entidad, deposit.tasa_efectiva_anual_minima, deposit.fecha_informacion)
 ```
 
-**Has a cheque been reported?**
+**Has a check been reported?**
 
 ```python
 bcra.cheques.is_reported("BANCO DE LA NACION ARGENTINA", 12345678)  # True or False
@@ -89,7 +94,7 @@ More in the [usage guide](https://bcra-connector.readthedocs.io/en/latest/usage.
 - **Personal data stays out of your logs.** CUIT/CUIL numbers are masked (`30********2`) in the
   connector's logs and in the messages of its exceptions.
 - **It explains each debt.** Normal since, days in arrears, refinancings and legal situation
-  (concurso, quiebra), when the API reports them.
+  (reorganization, bankruptcy), when the API reports them.
 - **Configurable.** Your own `requests.Session`, a CA bundle, responses in English or Spanish.
 
 ## Documentation
@@ -98,7 +103,7 @@ More in the [usage guide](https://bcra-connector.readthedocs.io/en/latest/usage.
 
 ## Rate Limits
 
-The BCRA doesn't publish rate limits, but it does enforce them: the Central de Deudores has
+The BCRA doesn't publish rate limits, but it does enforce them: the debtor registry has
 answered `429 Too Many Requests` at about 5 requests per second. The connector throttles
 itself to **2 requests per second** by default, a conservative guess rather than an official
 limit, and on a 429 or 503 waits what the server's `Retry-After` asks (up to 30 seconds).
@@ -120,5 +125,5 @@ Contributions are welcome: see the [guidelines](https://github.com/PPeitsch/bcra
 
 ## License
 
-[MIT](https://github.com/PPeitsch/bcra-connector/blob/main/LICENSE). This project is not affiliated with or endorsed by the Banco Central de la República
+[MIT](https://github.com/PPeitsch/bcra-connector/blob/main/LICENSE). This project is not affiliated with or endorsed by the Central Bank of
 Argentina.

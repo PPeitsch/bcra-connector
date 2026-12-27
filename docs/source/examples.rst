@@ -55,46 +55,46 @@ This example showcases different configuration options for the BCRA API Connecto
    :language: python
    :lines: 6-
 
-Cheques Module Usage
---------------------
+Reported Checks
+---------------
 
-This example demonstrates how to interact with the Cheques API, including fetching financial entities and checking for reported checks.
+This example demonstrates how to interact with the checks API (Cheques Denunciados), including fetching financial entities and checking for reported checks.
 
 .. literalinclude:: ../../examples/06_cheques_api.py
    :language: python
    :lines: 6-
 
-Exchange Statistics Usage
--------------------------
+Exchange Rates
+--------------
 
-This example shows how to use the Exchange Statistics (Estadísticas Cambiarias) API to fetch currencies, quotations, and evolution data.
+This example shows how to use the exchange rates API (Estadísticas Cambiarias) to fetch currencies, quotations, and evolution data.
 
 .. literalinclude:: ../../examples/07_exchange_statistics.py
    :language: python
    :lines: 6-
 
-Central de Deudores Usage
--------------------------
+Debtor Registry
+---------------
 
-This example queries the debts, the 24-month history and the rejected cheques of a CUIT/CUIL.
+This example queries the debtor registry (Central de Deudores): the debts, the 24-month history and the rejected checks of a tax ID (CUIT/CUIL).
 
 .. literalinclude:: ../../examples/08_central_deudores.py
    :language: python
    :lines: 14-
 
-Régimen de Transparencia Usage
-------------------------------
+Bank Products
+-------------
 
-This example compares the time deposit rates that each entity reports.
+This example compares the time deposit rates that each entity reports (Régimen de Transparencia).
 
 .. literalinclude:: ../../examples/09_regimen_transparencia.py
    :language: python
    :lines: 6-
 
-Sector Externo Usage
---------------------
+Foreign Exchange Market
+-----------------------
 
-This example prints the exchange balance of the last published month.
+This example prints the exchange balance of the last published month (Sector Externo).
 
 .. literalinclude:: ../../examples/10_sector_externo.py
    :language: python

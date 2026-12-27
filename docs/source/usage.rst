@@ -10,9 +10,6 @@ To start using the BCRA API Connector, first import the necessary classes and cr
 
 .. code-block:: python
 
-   import os
-   import sys
-   import logging
    from datetime import date, datetime, timedelta
    from bcra_connector import BCRAConnector
 
@@ -68,13 +65,13 @@ To fetch historical data for a specific variable:
 
 .. code-block:: python
 
-   id_variable = 1  # e.g., Reservas Internacionales del BCRA
+   id_variable = 1  # international reserves
    end_date = datetime.now()
    start_date = end_date - timedelta(days=30)
    response = connector.monetarias.series(id_variable, desde=start_date, hasta=end_date)
    for result in response:
-       for detalle in result.detalle[:5]:  # The API returns newest first
-           print(f"{detalle.fecha}: {detalle.valor}")
+       for point in result.detalle[:5]:  # The API returns newest first
+           print(f"{point.fecha}: {point.valor}")
 
    print(f"{response.received} of {response.count} available")
 
@@ -91,8 +88,8 @@ To retrieve the most recent value for a variable:
    latest = connector.monetarias.latest(id_variable)
    print(f"Latest value for Variable {id_variable}: {latest.valor} ({latest.fecha})")
 
-Using the Cheques Module
-------------------------
+Reported Checks (Cheques Denunciados)
+-------------------------------------
 
 To fetch information about financial entities:
 
@@ -106,12 +103,12 @@ To check if a specific check is reported:
 
 .. code-block:: python
 
-   codigo_entidad = 11  # Example entity code
-   numero_cheque = 20377516  # Example check number
-   cheque = connector.cheques.reported(codigo_entidad, numero_cheque)
-   print(f"Check {cheque.numero_cheque} is {'reported' if cheque.denunciado else 'not reported'}")
+   entity_code = 11  # Example entity code
+   check_number = 20377516  # Example check number
+   check = connector.cheques.reported(entity_code, check_number)
+   print(f"Check {check.numero_cheque} is {'reported' if check.denunciado else 'not reported'}")
 
-Using the Estadísticas Cambiarias Module
+Exchange Rates (Estadísticas Cambiarias)
 ----------------------------------------
 
 To fetch the list of all currencies:
@@ -126,8 +123,8 @@ To get currency quotations for a specific date:
 
 .. code-block:: python
 
-   fecha = date(2024, 6, 12)  # a datetime or "2024-06-12" work too
-   quotations = connector.cambiarias.quotations(fecha)
+   day = date(2024, 6, 12)  # a datetime or "2024-06-12" work too
+   quotations = connector.cambiarias.quotations(day)
    for detail in quotations.detalle[:5]:  # Print first 5 for brevity
        print(f"{detail.codigo_moneda}: {detail.tipo_cotizacion}")
 
@@ -135,10 +132,7 @@ To fetch the evolution of a specific currency:
 
 .. code-block:: python
 
-   moneda = "USD"
-   fecha_desde = date(2024, 6, 1)
-   fecha_hasta = date(2024, 6, 30)
-   evolution = connector.cambiarias.series(moneda, fecha_desde, fecha_hasta)
+   evolution = connector.cambiarias.series("USD", date(2024, 6, 1), date(2024, 6, 30))
    for quotation in evolution[:5]:  # Print first 5 for brevity
        print(f"{quotation.fecha}: {quotation.detalle[0].tipo_cotizacion}")
 
@@ -159,35 +153,35 @@ unit of the base currency (``EUR/USD`` ~ 1.15 dollars per euro). The rate is com
 through the dollar, so any currency with ``tipo_pase`` works (including ARS and XAU), and
 a pair against USD needs a single request. ``REF`` has no dollar rate and yields no points.
 
-Using the Central de Deudores Module
-------------------------------------
+Debtor Registry (Central de Deudores)
+-------------------------------------
 
-The Central de Deudores endpoints live in ``connector.deudores``. To query debtor
-information, historical debts, and rejected checks by CUIT/CUIL:
+The debtor registry lives in ``connector.deudores``. To query current debts, historical debts
+and rejected checks by tax ID (CUIT/CUIL):
 
 .. code-block:: python
 
    # Replace with a real CUIT/CUIL. One without records in the registry raises
    # BCRANotFoundError (see Error Handling below).
-   identificacion = "20123456789"
+   tax_id = "20123456789"
 
    # Get current debts
-   deudor = connector.deudores.debts(identificacion)
-   print(f"Debtor: {deudor.denominacion}")
-   for periodo in deudor.periodos:
-       for entidad in periodo.entidades:
-           print(f"- {entidad.entidad}: Situación {entidad.situacion}, ${entidad.monto}k")
+   debtor = connector.deudores.debts(tax_id)
+   print(f"Debtor: {debtor.denominacion}")
+   for period in debtor.periodos:
+       for debt in period.entidades:
+           print(f"- {debt.entidad}: situation {debt.situacion}, ${debt.monto}k")
 
    # Get historical debts (last 24 months)
-   historico = connector.deudores.historical(identificacion)
-   print(f"Historical periods found: {len(historico.periodos)}")
+   history = connector.deudores.historical(tax_id)
+   print(f"Historical periods found: {len(history.periodos)}")
 
    # Get rejected checks
-   rejected = connector.deudores.rejected_checks(identificacion)
-   for causal in rejected.causales:
-       print(f"Causal: {causal.causal}")
-       for entidad in causal.entidades:
-           print(f"  - Entity {entidad.entidad}: {len(entidad.detalle)} checks")
+   rejected = connector.deudores.rejected_checks(tax_id)
+   for reason in rejected.causales:
+       print(f"Reason: {reason.causal}")
+       for entity in reason.entidades:
+           print(f"  - Entity {entity.entidad}: {len(entity.detalle)} checks")
 
 Each entity in ``debts()`` also says why the debtor has that classification:
 
@@ -195,23 +189,23 @@ Each entity in ``debts()`` also says why the debtor has that classification:
   ``None`` when the API doesn't report it.
 - ``dias_atraso_pago``: days of payment arrears. The BCRA reports them only for
   consumer or housing debt in a non-normal situation; otherwise ``None``.
-- ``refinanciaciones``, ``recategorizacion_oblig``, ``situacion_juridica`` (concordato,
-  concurso preventivo, gestión judicial or quiebra) and ``irrec_disposicion_tecnica``:
+- ``refinanciaciones``, ``recategorizacion_oblig``, ``situacion_juridica`` (reorganization,
+  court-ordered collection or bankruptcy) and ``irrec_disposicion_tecnica``:
   flags, ``False`` when not set.
 
 .. code-block:: python
 
-   for entidad in deudor.periodos[0].entidades:
-       if entidad.situacion_juridica:
-           print(f"{entidad.entidad}: legal situation (concurso, quiebra...)")
-       elif entidad.refinanciaciones:
-           print(f"{entidad.entidad}: situation {entidad.situacion}, refinanced")
+   for debt in debtor.periodos[0].entidades:
+       if debt.situacion_juridica:
+           print(f"{debt.entidad}: reorganization, bankruptcy or in court")
+       elif debt.refinanciaciones:
+           print(f"{debt.entidad}: situation {debt.situacion}, refinanced")
 
 ``historical()`` doesn't return these fields: in its entities they keep their defaults.
 To follow them over time, store them from ``debts()`` every month.
 
-Using the Régimen de Transparencia Module
------------------------------------------
+Bank Products (Régimen de Transparencia)
+----------------------------------------
 
 ``connector.transparencia`` returns the conditions each entity reports for its products:
 ``savings_accounts()``, ``packages()``, ``time_deposits()``, ``personal_loans()``,
@@ -220,8 +214,8 @@ Using the Régimen de Transparencia Module
 .. code-block:: python
 
    # Every entity
-   for pf in connector.transparencia.time_deposits():
-       print(pf.descripcion_entidad, pf.nombre_completo, pf.tasa_efectiva_anual_minima)
+   for deposit in connector.transparencia.time_deposits():
+       print(deposit.descripcion_entidad, deposit.tasa_efectiva_anual_minima)
 
    # Only one, by its code (see connector.cheques.entities())
    loans = connector.transparencia.personal_loans(11)
@@ -233,8 +227,8 @@ An entity that doesn't report the product raises ``BCRANotFoundError``. Any fiel
 than the entity may be ``None``, and each entity updates its data on its own: some rows are
 years old, so check ``fecha_informacion`` before comparing.
 
-Using the Sector Externo Module
--------------------------------
+Foreign Exchange Market (Sector Externo)
+----------------------------------------
 
 ``connector.sector_externo`` returns the foreign exchange market of a month, since January
 2003, as a tree of concepts. The month is a ``date``, ``"2026-09"`` or ``"202609"``.
@@ -243,8 +237,8 @@ Using the Sector Externo Module
 
    balance = connector.sector_externo.balance("2026-09")
    if balance.has_data:
-       for concepto in balance.conceptos:
-           print(concepto.descripcion, concepto.monto)
+       for concept in balance.conceptos:
+           print(concept.descripcion, concept.monto)
        goods = balance.find(1014)            # one concept, by its code
        df = balance.to_dataframe()           # one row per concept
 
@@ -275,12 +269,12 @@ A ``Page`` converts itself, one row per result; single objects convert themselve
    # Convert the catalog of principal variables to a DataFrame
    df_vars = connector.monetarias.list().to_dataframe()
 
-   # Convert Central de Deudores info to DataFrame
-   deudor = connector.deudores.debts(identificacion)
-   df_deudas = deudor.to_dataframe()
+   # Convert a debtor's debts to a DataFrame
+   debtor = connector.deudores.debts(tax_id)
+   df_debts = debtor.to_dataframe()
 
    # Convert Rejected Checks to DataFrame
-   rejected = connector.deudores.rejected_checks(identificacion)
+   rejected = connector.deudores.rejected_checks(tax_id)
    df_checks = rejected.to_dataframe()
 
 For any other list of models — a slice of a page, a filtered selection, models you
@@ -303,7 +297,7 @@ usual time-series work needs no conversion first:
    df = connector.monetarias.series(1, desde="2024-01-01")[0].to_dataframe()
 
    monthly = df.set_index("fecha")["valor"].resample("ME").mean()
-   df["mes"] = df["fecha"].dt.month
+   df["month"] = df["fecha"].dt.month
 
 Statistics over a series
 ------------------------
@@ -413,9 +407,9 @@ several.
 
    connector = BCRAConnector()
    try:
-       deudor = connector.deudores.debts("20123456789")
+       debtor = connector.deudores.debts("20123456789")
    except BCRANotFoundError:
-       deudor = None  # No data for this CUIT
+       debtor = None  # No data for this tax ID
    except BCRAServerError as e:
        print(f"BCRA unavailable (HTTP {e.status_code}), try again later")
    except BCRAApiError as e:
