@@ -76,6 +76,14 @@ Estadísticas Cambiarias
    :undoc-members:
    :show-inheritance:
 
+Central de Deudores
+-------------------
+
+.. automodule:: src.bcra_connector.central_deudores.central_deudores
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Rate Limiter
 ------------
 

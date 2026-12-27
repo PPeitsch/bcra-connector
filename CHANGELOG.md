@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The README opens with what the library does and an example**, and is also available in
+  Spanish (`README.es.md`). It adds a Central de Deudores example, and PyPI gets more
+  keywords. The docs have a Spanish page, a landing page with the domain's terms, and
+  list the Central de Deudores example.
+
 ## [1.2.1] - 2026-12-26
 
 ### Fixed

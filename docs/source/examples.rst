@@ -73,4 +73,13 @@ This example shows how to use the Exchange Statistics (Estadísticas Cambiarias)
    :language: python
    :lines: 6-
 
+Central de Deudores Usage
+-------------------------
+
+This example queries the debts, the 24-month history and the rejected cheques of a CUIT/CUIL.
+
+.. literalinclude:: ../../examples/08_central_deudores.py
+   :language: python
+   :lines: 14-
+
 These examples provide a comprehensive overview of the BCRA API Connector's capabilities and usage patterns.

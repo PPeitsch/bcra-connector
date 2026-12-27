@@ -1,5 +1,11 @@
-Welcome to BCRA API Connector's documentation!
-==============================================
+.. meta::
+   :description: Python client for the public APIs of Argentina's Central Bank (BCRA): exchange rates, monetary series, Central de Deudores by CUIT and reported cheques.
+   :keywords: BCRA, API BCRA, Python, Central de Deudores, CUIT, cheques rechazados, tipo de cambio, reservas, Banco Central de la República Argentina
+
+bcra-connector: Python client for the BCRA APIs
+===============================================
+
+*Documentación en español:* :doc:`es`
 
 The BCRA API Connector is a Python library that provides a convenient interface to interact with the public APIs of the BCRA (Banco Central de la República Argentina):
 
@@ -28,6 +34,7 @@ Contents
    :maxdepth: 2
    :caption: Contents:
 
+   es
    installation
    usage
    examples
