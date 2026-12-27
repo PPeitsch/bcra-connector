@@ -37,6 +37,7 @@ print(bcra.monetarias.history("Reservas internacionales", days=30)[0])
 | Central de Deudores v1.0 | `bcra.deudores` | debts, 24-month history and rejected cheques of a CUIT/CUIL |
 | Cheques Denunciados v1.0 | `bcra.cheques` | whether a cheque was reported as lost, stolen or altered |
 | Régimen de Transparencia v1.0 | `bcra.transparencia` | what each bank offers: time deposit rates, loans, credit cards, packages |
+| Sector Externo v1.0 | `bcra.sector_externo` | the foreign exchange market by month since 2003, by concept and sector |
 
 ## Examples
 

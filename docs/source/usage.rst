@@ -233,6 +233,34 @@ An entity that doesn't report the product raises ``BCRANotFoundError``. Any fiel
 than the entity may be ``None``, and each entity updates its data on its own: some rows are
 years old, so check ``fecha_informacion`` before comparing.
 
+Using the Sector Externo Module
+-------------------------------
+
+``connector.sector_externo`` returns the foreign exchange market of a month, since January
+2003, as a tree of concepts. The month is a ``date``, ``"2026-09"`` or ``"202609"``.
+
+.. code-block:: python
+
+   balance = connector.sector_externo.balance("2026-09")
+   if balance.has_data:
+       for concepto in balance.conceptos:
+           print(concepto.descripcion, concepto.monto)
+       goods = balance.find(1014)            # one concept, by its code
+       df = balance.to_dataframe()           # one row per concept
+
+   market = connector.sector_externo.market("2026-09")
+   sectors = connector.sector_externo.sectors("2026-09", codigo_sector=10)
+
+``concepts()`` and ``sector_list()`` return the catalogs of codes. Before using the amounts:
+
+- **Units:** millions of dollars in ``market()`` and ``balance()``, dollars in ``sectors()``.
+- **Signs:** the outflows are negative in ``market()`` and ``sectors()``, and positive in
+  ``balance()``.
+- **Totals:** the amount of a parent already takes its children into account, and sector 0 is
+  the total of the others. Don't add up a whole column.
+- **Unpublished months:** the API doesn't fail, it answers with zeros or with nothing.
+  ``has_data`` is ``False`` and the connector logs a warning.
+
 DataFrame Conversion
 --------------------
 
