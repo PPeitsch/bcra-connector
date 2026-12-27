@@ -37,6 +37,7 @@ print(bcra.monetarias.history("Reservas internacionales", days=30)[0])
 | Central de Deudores v1.0 | `bcra.deudores` | deudas, historia de 24 meses y cheques rechazados de un CUIT/CUIL |
 | Cheques Denunciados v1.0 | `bcra.cheques` | si un cheque fue denunciado como extraviado, sustraído o adulterado |
 | Régimen de Transparencia v1.0 | `bcra.transparencia` | lo que ofrece cada banco: tasas de plazos fijos, préstamos, tarjetas, paquetes |
+| Sector Externo v1.0 | `bcra.sector_externo` | el mercado de cambios por mes desde 2003, por concepto y sector |
 
 ## Ejemplos
 

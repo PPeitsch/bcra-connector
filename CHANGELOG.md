@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Régimen de Transparencia v1.0, as `connector.transparencia`.** What each entity reports
   about its savings accounts, packages, time deposits, personal loans, mortgages, pledge
   loans and credit cards, for all of them or for one entity code (#191).
+- **Estadísticas del Sector Externo v1.0, as `connector.sector_externo`.** The foreign
+  exchange market of a month since 2003, as trees of concepts: `market()`, `balance()` and
+  `sectors()`, plus the catalogs. For a month that isn't published the API answers with
+  zeros: `has_data` tells it apart. The transport now takes a body that is a bare list
+  (#192).
 
 ## [1.2.2] - 2026-12-27
 

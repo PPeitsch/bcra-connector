@@ -121,6 +121,8 @@ class HttpClient:
     ) -> Dict[str, Any]:
         """Make a request to the BCRA API with retry logic and rate limiting.
 
+        A body that is a bare list comes back under ``results``, like the rest.
+
         Every error message masks the CUIT/CUIL in the URL, and the exception is
         raised without the ``requests`` one chained to it: that one carries the
         full URL.
@@ -149,7 +151,10 @@ class HttpClient:
                     timeout=self.timeout.as_tuple,
                 )
                 response.raise_for_status()
-                return dict(response.json())
+                body = response.json()
+                # Sector Externo answers some endpoints with a bare list. dict() of a
+                # list of two-key objects doesn't fail: it returns their keys.
+                return {"results": body} if isinstance(body, list) else dict(body)
 
             except requests.HTTPError as e:
                 status_code = e.response.status_code

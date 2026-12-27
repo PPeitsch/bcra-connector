@@ -19,7 +19,8 @@ Domain Clients
 --------------
 
 One per BCRA API, reached as ``connector.monetarias``, ``connector.cheques``,
-``connector.cambiarias``, ``connector.deudores`` and ``connector.transparencia``.
+``connector.cambiarias``, ``connector.deudores``, ``connector.transparencia`` and
+``connector.sector_externo``.
 
 .. automodule:: src.bcra_connector.clients.monetarias
    :members:
@@ -38,6 +39,10 @@ One per BCRA API, reached as ``connector.monetarias``, ``connector.cheques``,
    :show-inheritance:
 
 .. automodule:: src.bcra_connector.clients.transparencia
+   :members:
+   :show-inheritance:
+
+.. automodule:: src.bcra_connector.clients.sector_externo
    :members:
    :show-inheritance:
 
@@ -92,6 +97,14 @@ Régimen de Transparencia
 ------------------------
 
 .. automodule:: src.bcra_connector.transparencia.transparencia
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Sector Externo
+--------------
+
+.. automodule:: src.bcra_connector.sector_externo.sector_externo
    :members:
    :undoc-members:
    :show-inheritance:

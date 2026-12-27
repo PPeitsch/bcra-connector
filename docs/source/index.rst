@@ -14,6 +14,7 @@ The BCRA API Connector is a Python library that provides a convenient interface 
 * Estadísticas Cambiarias v1.0
 * Central de Deudores v1.0
 * Régimen de Transparencia v1.0
+* Estadísticas del Sector Externo (mercado de cambios) v1.0
 
 Features
 --------

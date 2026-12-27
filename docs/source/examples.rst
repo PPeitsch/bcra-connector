@@ -91,4 +91,13 @@ This example compares the time deposit rates that each entity reports.
    :language: python
    :lines: 6-
 
+Sector Externo Usage
+--------------------
+
+This example prints the exchange balance of the last published month.
+
+.. literalinclude:: ../../examples/10_sector_externo.py
+   :language: python
+   :lines: 6-
+
 These examples provide a comprehensive overview of the BCRA API Connector's capabilities and usage patterns.
