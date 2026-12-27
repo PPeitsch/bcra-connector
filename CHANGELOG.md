@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-27
+
 ### Added
 - **Régimen de Transparencia v1.0, as `connector.transparencia`.** What each entity reports
   about its savings accounts, packages, time deposits, personal loans, mortgages, pledge
@@ -863,6 +865,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Installation guide
 
 
+[1.3.0]: https://github.com/PPeitsch/bcra-connector/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/PPeitsch/bcra-connector/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/PPeitsch/bcra-connector/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/PPeitsch/bcra-connector/compare/v1.1.0...v1.2.0
