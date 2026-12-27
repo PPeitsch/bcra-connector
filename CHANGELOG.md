@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-27
+
 ### Changed
 - **The README opens with what the library does and an example**, and is also available in
   Spanish (`README.es.md`). It adds a Central de Deudores example, and PyPI gets more
@@ -851,6 +853,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Installation guide
 
 
+[1.2.2]: https://github.com/PPeitsch/bcra-connector/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/PPeitsch/bcra-connector/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/PPeitsch/bcra-connector/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/PPeitsch/bcra-connector/compare/v1.0.1...v1.1.0
