@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "bcra-connector"
 dynamic = ["version"]
-description = "A Python connector for the BCRA (Banco Central de la República Argentina) APIs"
+description = "Python client for the BCRA (Banco Central de la República Argentina) APIs: exchange rates, monetary series, Central de Deudores and cheques"
 readme = "README.md"
 authors = [
     { name = "Pablo Peitsch", email = "pablo.peitsch@gmail.com" },
@@ -50,6 +50,13 @@ keywords = [
     "tipo-cambio",
     "dolar",
     "inflation",
+    "inflacion",
+    "reservas",
+    "central-de-deudores",
+    "cheques",
+    "cheques-rechazados",
+    "cuit",
+    "pandas",
 ]
 dependencies = [
     "requests>=2.33.0,<3.0.0",
