@@ -17,6 +17,7 @@ from .clients import (
     ChequesClient,
     DeudoresClient,
     MonetariasClient,
+    TransparenciaClient,
 )
 from .exceptions import (  # noqa: F401  (re-exported for backwards compatibility)
     BCRAApiError,
@@ -47,7 +48,8 @@ class BCRAConnector:
     A connector for the BCRA (Banco Central de la República Argentina) APIs.
 
     This class provides methods to interact with various BCRA APIs, including
-    Principales Variables (Monetarias v4.0), Cheques, and Estadísticas Cambiarias.
+    Principales Variables (Monetarias v4.0), Cheques, Estadísticas Cambiarias,
+    Central de Deudores and Régimen de Transparencia.
     """
 
     # A conservative client-side guess, not a limit published by the BCRA (it
@@ -158,6 +160,7 @@ class BCRAConnector:
         self.monetarias = MonetariasClient(self._http)
         self.cambiarias = CambiariasClient(self._http)
         self.deudores = DeudoresClient(self._http)
+        self.transparencia = TransparenciaClient(self._http)
 
     # The transport owns these; the properties read through to it.
     @property

@@ -7,6 +7,7 @@ It includes modules for retrieving:
 - Checks (Cheques)
 - Exchange Statistics (Estadísticas Cambiarias)
 - Central de Deudores (Debtor Registry)
+- Régimen de Transparencia (what each bank offers)
 """
 
 import logging
@@ -36,6 +37,15 @@ from .models import DateLike, Metadata, Page, Resultset, to_dataframe
 from .principales_variables import DatosVariable, DetalleMonetaria, PrincipalesVariables
 from .rate_limiter import RateLimitConfig
 from .timeout_config import TimeoutConfig
+from .transparencia import (
+    CajaAhorro,
+    PaqueteProductos,
+    PlazoFijo,
+    PrestamoHipotecario,
+    PrestamoPersonal,
+    PrestamoPrendario,
+    TarjetaCredito,
+)
 
 # Library logging convention: emit records, never configure output. Applications
 # decide handlers and levels (see BCRAConnector's ``debug`` flag for an opt-in).
@@ -76,4 +86,12 @@ __all__ = [
     "EntidadCheques",
     "CausalCheques",
     "ChequesRechazados",
+    # Régimen de Transparencia
+    "CajaAhorro",
+    "PaqueteProductos",
+    "PlazoFijo",
+    "PrestamoHipotecario",
+    "PrestamoPersonal",
+    "PrestamoPrendario",
+    "TarjetaCredito",
 ]

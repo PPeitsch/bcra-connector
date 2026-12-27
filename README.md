@@ -36,6 +36,7 @@ print(bcra.monetarias.history("Reservas internacionales", days=30)[0])
 | Estadísticas Cambiarias v1.0 | `bcra.cambiarias` | official exchange rates, by date, currency or pair |
 | Central de Deudores v1.0 | `bcra.deudores` | debts, 24-month history and rejected cheques of a CUIT/CUIL |
 | Cheques Denunciados v1.0 | `bcra.cheques` | whether a cheque was reported as lost, stolen or altered |
+| Régimen de Transparencia v1.0 | `bcra.transparencia` | what each bank offers: time deposit rates, loans, credit cards, packages |
 
 ## Examples
 
@@ -60,6 +61,13 @@ df = bcra.monetarias.history("Reservas internacionales", days=30).to_dataframe()
 #         fecha    valor
 # 0  2026-12-22  52115.0
 # 1  2026-12-21  52131.0
+```
+
+**Time deposit rates, by bank**
+
+```python
+for pf in bcra.transparencia.time_deposits():
+    print(pf.descripcion_entidad, pf.nombre_completo, pf.tasa_efectiva_anual_minima, pf.fecha_informacion)
 ```
 
 **Has a cheque been reported?**

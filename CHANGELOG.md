@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Régimen de Transparencia v1.0, as `connector.transparencia`.** What each entity reports
+  about its savings accounts, packages, time deposits, personal loans, mortgages, pledge
+  loans and credit cards, for all of them or for one entity code (#191).
+
 ## [1.2.2] - 2026-12-27
 
 ### Changed

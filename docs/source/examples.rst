@@ -82,4 +82,13 @@ This example queries the debts, the 24-month history and the rejected cheques of
    :language: python
    :lines: 14-
 
+Régimen de Transparencia Usage
+------------------------------
+
+This example compares the time deposit rates that each entity reports.
+
+.. literalinclude:: ../../examples/09_regimen_transparencia.py
+   :language: python
+   :lines: 6-
+
 These examples provide a comprehensive overview of the BCRA API Connector's capabilities and usage patterns.
