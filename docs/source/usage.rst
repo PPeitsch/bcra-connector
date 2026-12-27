@@ -210,6 +210,29 @@ Each entity in ``debts()`` also says why the debtor has that classification:
 ``historical()`` doesn't return these fields: in its entities they keep their defaults.
 To follow them over time, store them from ``debts()`` every month.
 
+Using the Régimen de Transparencia Module
+-----------------------------------------
+
+``connector.transparencia`` returns the conditions each entity reports for its products:
+``savings_accounts()``, ``packages()``, ``time_deposits()``, ``personal_loans()``,
+``mortgages()``, ``pledge_loans()`` and ``credit_cards()``.
+
+.. code-block:: python
+
+   # Every entity
+   for pf in connector.transparencia.time_deposits():
+       print(pf.descripcion_entidad, pf.nombre_completo, pf.tasa_efectiva_anual_minima)
+
+   # Only one, by its code (see connector.cheques.entities())
+   loans = connector.transparencia.personal_loans(11)
+
+   # As a DataFrame
+   df = connector.transparencia.credit_cards().to_dataframe()
+
+An entity that doesn't report the product raises ``BCRANotFoundError``. Any field other
+than the entity may be ``None``, and each entity updates its data on its own: some rows are
+years old, so check ``fecha_informacion`` before comparing.
+
 DataFrame Conversion
 --------------------
 

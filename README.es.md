@@ -36,6 +36,7 @@ print(bcra.monetarias.history("Reservas internacionales", days=30)[0])
 | Estadísticas Cambiarias v1.0 | `bcra.cambiarias` | cotizaciones oficiales, por fecha, moneda o par |
 | Central de Deudores v1.0 | `bcra.deudores` | deudas, historia de 24 meses y cheques rechazados de un CUIT/CUIL |
 | Cheques Denunciados v1.0 | `bcra.cheques` | si un cheque fue denunciado como extraviado, sustraído o adulterado |
+| Régimen de Transparencia v1.0 | `bcra.transparencia` | lo que ofrece cada banco: tasas de plazos fijos, préstamos, tarjetas, paquetes |
 
 ## Ejemplos
 
@@ -60,6 +61,13 @@ df = bcra.monetarias.history("Reservas internacionales", days=30).to_dataframe()
 #         fecha    valor
 # 0  2026-12-22  52115.0
 # 1  2026-12-21  52131.0
+```
+
+**Tasas de plazos fijos, por banco**
+
+```python
+for pf in bcra.transparencia.time_deposits():
+    print(pf.descripcion_entidad, pf.nombre_completo, pf.tasa_efectiva_anual_minima, pf.fecha_informacion)
 ```
 
 **¿Un cheque está denunciado?**
