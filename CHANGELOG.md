@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **The docs in Spanish**, as a whole site of their own: every page but the API reference and
+  this changelog, which stay in English (#196).
+
 ### Changed
 - **The README and the docs in English no longer mix in Spanish.** The APIs go by what they
   are, with the BCRA's name next to it, and the examples use names in English. The loose page

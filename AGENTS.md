@@ -166,6 +166,20 @@ The deletion is not cosmetic:
 > `gh pr view <N> --json baseRefName`. If it did not, re-target it manually with
 > `gh pr edit <N> --base main`.
 
+### 4.6 Docs in two languages
+
+The docs are written in English (`docs/source`) and translated into Spanish with gettext
+catalogs (`docs/locale/es/LC_MESSAGES/*.po`). **A page never mixes languages:** any change to
+a text needs its translation in the same PR, comments in the code blocks included. The
+docstrings and `examples/` stay in English. `tests/unit/test_docs_translation.py` fails when
+a translation is missing.
+
+```bash
+python -m sphinx -b html -D language=es docs/source docs/build/es   # the site in Spanish
+```
+
+`README.md` and `README.es.md` go together too.
+
 ---
 
 ## 5. Release protocol

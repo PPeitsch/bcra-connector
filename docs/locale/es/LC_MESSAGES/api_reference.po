@@ -1,0 +1,110 @@
+# Spanish translations for bcra-connector.
+# Copyright (C) 2026 Pablo Peitsch
+# This file is distributed under the same license as the bcra-connector project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: bcra-connector VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 04:35-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../source/api_reference.rst:2
+msgid "API Reference"
+msgstr "Referencia de la API (en inglés)"
+
+#: ../source/api_reference.rst:4
+msgid ""
+"This section provides a detailed reference for the BCRA API Connector's classes and "
+"methods, automatically generated from the source code."
+msgstr ""
+"Esta sección es la referencia detallada de las clases y los métodos de BCRA API "
+"Connector. Se genera a partir del código fuente, que está documentado en inglés."
+
+#: ../source/api_reference.rst:8
+msgid "BCRAConnector"
+msgstr "BCRAConnector"
+
+#: ../source/api_reference.rst:10
+msgid ""
+"The facade: configuration, lifecycle and the domain clients below. Every call goes "
+"through one of the clients."
+msgstr ""
+"La entrada principal: la configuración, el ciclo de vida y los clientes de abajo. "
+"Todas las consultas pasan por uno de los clientes."
+
+#: ../source/api_reference.rst:19
+msgid "Domain Clients"
+msgstr "Clientes"
+
+#: ../source/api_reference.rst:21
+msgid ""
+"One per BCRA API, reached as ``connector.monetarias``, ``connector.cheques``, "
+"``connector.cambiarias``, ``connector.deudores``, ``connector.transparencia`` and "
+"``connector.sector_externo``."
+msgstr ""
+"Uno por cada API del BCRA: ``connector.monetarias``, ``connector.cheques``, "
+"``connector.cambiarias``, ``connector.deudores``, ``connector.transparencia`` y "
+"``connector.sector_externo``."
+
+#: ../source/api_reference.rst
+msgid "Returns"
+msgstr "Returns"
+
+#: ../source/api_reference.rst
+msgid "Raises"
+msgstr "Raises"
+
+#: ../source/api_reference.rst
+msgid "Parameters"
+msgstr "Parameters"
+
+#: ../source/api_reference.rst:50
+msgid "Shared Models"
+msgstr "Modelos compartidos"
+
+#: ../source/api_reference.rst:58
+msgid "Exceptions"
+msgstr "Excepciones"
+
+#: ../source/api_reference.rst:65
+msgid "Monetary Series (Estadísticas Monetarias)"
+msgstr "Variables monetarias (Estadísticas Monetarias)"
+
+#: ../source/api_reference.rst:73
+msgid "Reported Checks (Cheques Denunciados)"
+msgstr "Cheques denunciados"
+
+#: ../source/api_reference.rst:81
+msgid "Exchange Rates (Estadísticas Cambiarias)"
+msgstr "Tipo de cambio (Estadísticas Cambiarias)"
+
+#: ../source/api_reference.rst:89
+msgid "Debtor Registry (Central de Deudores)"
+msgstr "Central de Deudores"
+
+#: ../source/api_reference.rst:97
+msgid "Bank Products (Régimen de Transparencia)"
+msgstr "Productos de los bancos (Régimen de Transparencia)"
+
+#: ../source/api_reference.rst:105
+msgid "Foreign Exchange Market (Sector Externo)"
+msgstr "Mercado de cambios (Sector Externo)"
+
+#: ../source/api_reference.rst:113
+msgid "Rate Limiter"
+msgstr "Límite de ritmo"
+
+#: ../source/api_reference.rst:121
+msgid "Timeout Config"
+msgstr "Tiempos de espera"
