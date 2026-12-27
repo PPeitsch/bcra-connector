@@ -17,6 +17,8 @@ The BCRA API Connector is a Python library that provides a convenient interface 
 Methods are in English. The clients and the fields of the results keep the names the BCRA
 gives them, in Spanish, so they match its documentation.
 
+This documentation is also available `in Spanish <https://bcra-connector.readthedocs.io/es/latest/>`_.
+
 Features
 --------
 

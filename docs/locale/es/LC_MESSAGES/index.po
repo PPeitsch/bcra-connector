@@ -153,3 +153,9 @@ msgstr ":ref:`modindex`"
 #: ../source/index.rst:52
 msgid ":ref:`search`"
 msgstr ":ref:`search`"
+
+#: ../source/index.rst:20
+msgid ""
+"This documentation is also available `in Spanish <https://bcra-connector.readthedocs.io/es/latest/>`_."
+msgstr ""
+"Esta documentación también está disponible `en inglés <https://bcra-connector.readthedocs.io/en/latest/>`_."
