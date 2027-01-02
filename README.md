@@ -95,7 +95,7 @@ More in the [usage guide](https://bcra-connector.readthedocs.io/en/latest/usage.
   connector's logs and in the messages of its exceptions.
 - **It explains each debt.** Normal since, days in arrears, refinancings and legal situation
   (reorganization, bankruptcy), when the API reports them.
-- **Configurable.** Your own `requests.Session`, a CA bundle, responses in English or Spanish.
+- **Configurable.** Your own `requests.Session`, a CA bundle, timeouts and rate limit.
 
 ## Documentation
 

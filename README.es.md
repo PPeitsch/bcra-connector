@@ -90,7 +90,7 @@ Hay más en la [guía de uso](https://bcra-connector.readthedocs.io/es/latest/us
   logs del conector y en los mensajes de sus excepciones.
 - **Explica cada deuda.** Desde cuándo está en situación normal, días de atraso, refinanciaciones y
   situación jurídica (concurso, quiebra), cuando la API los informa.
-- **Configurable.** Tu propia `requests.Session`, un CA bundle, respuestas en español o en inglés.
+- **Configurable.** Tu propia `requests.Session`, un CA bundle, timeouts y límite de consultas.
 
 ## Límite de consultas
 

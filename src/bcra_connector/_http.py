@@ -73,6 +73,14 @@ class TransportConfig:
     fx_max_page_size: int = 1000
 
 
+def _without_region(language: str) -> str:
+    """Reduce a language tag to its language: ``es-AR`` becomes ``es``.
+
+    Since January 2027 Monetarias v4.0 answers 500 to a tag with a region.
+    """
+    return language.split("-")[0]
+
+
 class HttpClient:
     """Talks to the BCRA APIs: one request method, pagination and a small cache."""
 
@@ -81,7 +89,7 @@ class HttpClient:
         *,
         logger: logging.Logger,
         config: TransportConfig,
-        language: str = "es-AR",
+        language: str = "es",
         verify_ssl: Union[bool, str, "os.PathLike[str]"] = True,
         timeout: Optional[TimeoutConfig] = None,
         rate_limiter: RateLimiter,
@@ -92,7 +100,10 @@ class HttpClient:
         self.owns_session = session is None
         self.session = session if session is not None else requests.Session()
         self.session.headers.update(
-            {"Accept-Language": language, "User-Agent": f"bcra-connector/{__version__}"}
+            {
+                "Accept-Language": _without_region(language),
+                "User-Agent": f"bcra-connector/{__version__}",
+            }
         )
         self.timeout = timeout if timeout is not None else TimeoutConfig.default()
         self.rate_limiter = rate_limiter

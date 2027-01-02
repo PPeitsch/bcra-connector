@@ -41,9 +41,16 @@ class TestInjectedSession:
 
     def test_headers_are_set_on_it(self) -> None:
         session = requests.Session()
-        BCRAConnector(language="en-US", session=session)
-        assert session.headers["Accept-Language"] == "en-US"
+        BCRAConnector(language="en", session=session)
+        assert session.headers["Accept-Language"] == "en"
         assert str(session.headers["User-Agent"]).startswith("bcra-connector/")
+
+    def test_the_region_of_the_language_is_not_sent(self) -> None:
+        """Monetarias v4.0 answers 500 to ``es-AR``."""
+        assert BCRAConnector().session.headers["Accept-Language"] == "es"
+        for language, sent in (("es-AR", "es"), ("en-US", "en"), ("es", "es")):
+            connector = BCRAConnector(language=language)
+            assert connector.session.headers["Accept-Language"] == sent
 
     def test_close_leaves_an_injected_session_open(self) -> None:
         session = requests.Session()
