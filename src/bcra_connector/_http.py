@@ -76,7 +76,7 @@ class TransportConfig:
 def _without_region(language: str) -> str:
     """Reduce a language tag to its language: ``es-AR`` becomes ``es``.
 
-    Since January 2027 Monetarias v4.0 answers 500 to a tag with a region.
+    Monetarias v4.0 answered 500 to a tag with a region for some hours on 2027-01-02.
     """
     return language.split("-")[0]
 

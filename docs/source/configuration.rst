@@ -26,7 +26,7 @@ The `language` parameter sets the language asked of the API. Available options a
 - `"es"` (default): Spanish
 - `"en"`: English
 
-The BCRA may answer in Spanish anyway. A region is dropped (`"es-AR"` is sent as `"es"`), because Estadísticas Monetarias answers with an error 500 to it.
+The BCRA may answer in Spanish anyway. A region is dropped (`"es-AR"` is sent as `"es"`), because Estadísticas Monetarias has answered with an error 500 to it.
 
 Example:
 

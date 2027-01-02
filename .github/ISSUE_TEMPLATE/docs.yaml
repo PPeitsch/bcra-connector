@@ -6,15 +6,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping us improve our documentation!
-        Please include the ⚡ emoji at the start of your title if you've read our contributing guidelines.
+        Thanks for helping to improve the documentation.
   - type: checkboxes
     id: terms
     attributes:
       label: Guidelines
-      description: By submitting this issue, you agree to follow our [Contributing Guidelines](https://github.com/PPeitsch/bcra-connector/blob/main/.github/CONTRIBUTING.md)
+      description: By submitting this issue, you agree to follow our [contributing guide](https://github.com/PPeitsch/bcra-connector/blob/main/.github/CONTRIBUTING.md)
       options:
-        - label: I agree to follow this project's Contributing Guidelines
+        - label: I agree to follow this project's contributing guide
           required: true
         - label: I have checked that this issue hasn't been reported before
           required: true

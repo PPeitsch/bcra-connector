@@ -2,12 +2,7 @@
 
 ## Supported Versions
 
-Currently supported versions of BCRA API Connector with security updates:
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.3.x   | :white_check_mark: |
-| < 0.3.0 | :x:                |
+Security fixes go in the latest 1.x release. Older versions are not patched: update to get them.
 
 ## Reporting a Vulnerability
 
@@ -33,4 +28,4 @@ This information will help us triage your report more quickly.
 
 ## Preferred Languages
 
-We prefer all communications to be in English, Spanish.
+English or Spanish.
