@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software in your work, please cite it."
+type: software
+title: "bcra-connector: Python client for the public APIs of Argentina's Central Bank (BCRA)"
+authors:
+  - family-names: Peitsch
+    given-names: Pablo
+repository-code: "https://github.com/PPeitsch/bcra-connector"
+url: "https://bcra-connector.readthedocs.io/"
+license: MIT
+keywords:
+  - BCRA
+  - Argentina
+  - central bank
+  - exchange rates
+  - monetary statistics

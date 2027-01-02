@@ -100,6 +100,19 @@ oficial, y ante un 429 o un 503 espera lo que pide `Retry-After` (hasta 30 segun
 cada instancia: si varios procesos comparten la API, repartirlo le toca a tu aplicación. Se cambia con
 `rate_limit=` ([configuración](https://bcra-connector.readthedocs.io/es/latest/configuration.html)).
 
+## Cómo citarlo y apoyar el proyecto
+
+Si usás bcra-connector en un trabajo, un informe o un producto, te agradecemos que lo menciones, por ejemplo:
+
+> Datos del Banco Central de la República Argentina (BCRA), obtenidos con
+> [bcra-connector](https://github.com/PPeitsch/bcra-connector).
+
+Es un pedido, no una condición: la licencia sólo exige conservar su aviso en las copias del código. Para
+trabajos académicos, el botón *Cite this repository* de GitHub da la referencia en APA y BibTeX.
+
+Este proyecto se hace y se mantiene en tiempo libre. Si te sirve,
+[una estrella en GitHub](https://github.com/PPeitsch/bcra-connector) ayuda a que otros lo encuentren.
+
 ## Contribuir
 
 Las contribuciones son bienvenidas: ver la [guía](https://github.com/PPeitsch/bcra-connector/blob/main/.github/CONTRIBUTING.md) y el
