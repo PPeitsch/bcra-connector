@@ -117,6 +117,19 @@ with each other, so if they share the API, splitting the budget is up to your ap
 See [Configuration](https://bcra-connector.readthedocs.io/en/latest/configuration.html) to
 change the limit (`rate_limit=`) or the cap (`max_retry_after=`).
 
+## Citing and supporting the project
+
+If you use bcra-connector in a paper, a report or a product, we'd appreciate a mention, for example:
+
+> Data from the Central Bank of Argentina (BCRA), retrieved with
+> [bcra-connector](https://github.com/PPeitsch/bcra-connector).
+
+It is a request, not a condition: the license only asks you to keep its notice in copies of the code. For
+academic work, GitHub's *Cite this repository* button gives the reference in APA and BibTeX.
+
+This project is built and maintained in spare time. If it is useful to you,
+[a star on GitHub](https://github.com/PPeitsch/bcra-connector) helps other people find it.
+
 ## Contributing
 
 Contributions are welcome: see the [guidelines](https://github.com/PPeitsch/bcra-connector/blob/main/.github/CONTRIBUTING.md) and the

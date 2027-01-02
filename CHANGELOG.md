@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   format. The issue forms and the pull request template are simpler, and no longer ask for an
   emoji in the title (#205).
 
+### Added
+- **How to cite the library**, in the README and in `CITATION.cff`, which GitHub reads.
+
 ## [1.3.2] - 2027-01-02
 
 ### Fixed
