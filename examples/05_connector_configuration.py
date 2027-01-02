@@ -90,10 +90,8 @@ def main() -> None:
         connector_debug, "Connector with SSL verification disabled and debug mode ON"
     )
 
-    connector_en = BCRAConnector(verify_ssl=False, language="en-US", debug=True)
-    test_connection(
-        connector_en, "Connector with English language (en-US) and debug ON"
-    )
+    connector_en = BCRAConnector(verify_ssl=False, language="en", debug=True)
+    test_connection(connector_en, "Connector with English language (en) and debug ON")
 
     logger.info(
         "\nConnector configuration examples finished. "

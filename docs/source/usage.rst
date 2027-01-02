@@ -16,8 +16,8 @@ To start using the BCRA API Connector, first import the necessary classes and cr
    # Initialize the connector (default language is Spanish)
    connector = BCRAConnector()
 
-   # For English responses, use:
-   # connector = BCRAConnector(language="en-US")
+   # To ask for English (the BCRA may answer in Spanish anyway):
+   # connector = BCRAConnector(language="en")
 
 Dates
 -----

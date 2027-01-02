@@ -52,7 +52,7 @@ class TestBCRAConnector:
         """Test BCRAConnector initialization with default values."""
         connector_instance: BCRAConnector = BCRAConnector()
         assert connector_instance.verify_ssl is True
-        assert connector_instance.session.headers["Accept-Language"] == "es-AR"
+        assert connector_instance.session.headers["Accept-Language"] == "es"
         assert isinstance(connector_instance.rate_limiter.config, RateLimitConfig)
         assert isinstance(connector_instance.timeout, TimeoutConfig)
 
@@ -68,7 +68,7 @@ class TestBCRAConnector:
             timeout=timeout,
         )
         assert connector_instance.verify_ssl is False
-        assert connector_instance.session.headers["Accept-Language"] == "en-US"
+        assert connector_instance.session.headers["Accept-Language"] == "en"
         assert connector_instance.rate_limiter.config.calls == 5
         assert connector_instance.timeout.connect == 5.0
         assert connector_instance.timeout.read == 30.0

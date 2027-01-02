@@ -60,7 +60,7 @@ class BCRAConnector:
 
     def __init__(
         self,
-        language: str = "es-AR",
+        language: str = "es",
         verify_ssl: Union[bool, str, "os.PathLike[str]"] = True,
         debug: bool = False,
         rate_limit: Optional[RateLimitConfig] = None,
@@ -77,7 +77,9 @@ class BCRAConnector:
     ):
         """Initialize the BCRAConnector.
 
-        :param language: The language for API responses, defaults to "es-AR"
+        :param language: The language asked of the API, "es" (the default) or "en".
+                      A region is dropped ("es-AR" is sent as "es"), because
+                      Monetarias v4.0 answers 500 to it.
         :param verify_ssl: Whether to verify SSL certificates, defaults to True.
                            A path to a CA bundle (e.g. a corporate proxy's CA)
                            verifies against that bundle instead, as in requests.

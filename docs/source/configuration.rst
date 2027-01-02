@@ -13,7 +13,7 @@ When creating a new instance of the `BCRAConnector`, you can pass the following 
    from bcra_connector import BCRAConnector
 
    connector = BCRAConnector(
-       language="es-AR",
+       language="es",
        verify_ssl=True,
        debug=False
    )
@@ -21,10 +21,12 @@ When creating a new instance of the `BCRAConnector`, you can pass the following 
 Language
 ~~~~~~~~
 
-The `language` parameter sets the language for API responses. Available options are:
+The `language` parameter sets the language asked of the API. Available options are:
 
-- `"es-AR"` (default): Spanish (Argentina)
-- `"en-US"`: English (United States)
+- `"es"` (default): Spanish
+- `"en"`: English
+
+The BCRA may answer in Spanish anyway. A region is dropped (`"es-AR"` is sent as `"es"`), because Estadísticas Monetarias answers with an error 500 to it.
 
 Example:
 
@@ -32,7 +34,7 @@ Example:
 
    from bcra_connector import BCRAConnector
 
-   connector = BCRAConnector(language="en-US")
+   connector = BCRAConnector(language="en")
 
 SSL Verification
 ~~~~~~~~~~~~~~~~
