@@ -79,7 +79,7 @@ class BCRAConnector:
 
         :param language: The language asked of the API, "es" (the default) or "en".
                       A region is dropped ("es-AR" is sent as "es"), because
-                      Monetarias v4.0 answers 500 to it.
+                      Monetarias v4.0 has answered 500 to it.
         :param verify_ssl: Whether to verify SSL certificates, defaults to True.
                            A path to a CA bundle (e.g. a corporate proxy's CA)
                            verifies against that bundle instead, as in requests.

@@ -1,131 +1,75 @@
-# Contributing Guidelines
+# Contributing
 
-*Pull requests, bug reports, and all other forms of contribution are welcomed and highly encouraged!* :octocat:
+Bug reports, ideas and pull requests are welcome. This project follows a
+[code of conduct](CODE_OF_CONDUCT.md).
 
-### Contents
+## Reporting a bug
 
-- [Our Standards](#balance_scale-our-standards)
-- [Getting Help](#thinking-getting-help)
-- [Reporting Issues](#lady_beetle-reporting-issues)
-- [Feature Proposals](#sparkles-feature-proposals)
-- [Issue Triage](#microscope-issue-triage)
-- [Pull Requests](#rocket-pull-requests)
-- [Commit Guidelines](#pencil2-commit-guidelines)
-- [Review Process](#eyes-review-process)
-- [Code Style & Standards](#art-code-style--standards)
-- [Developer's Certificate](#scroll-developers-certificate)
+1. Check that it happens with the [latest version](https://pypi.org/project/bcra-connector/) and that
+   there is no [issue](https://github.com/PPeitsch/bcra-connector/issues?q=is%3Aissue) about it.
+2. Open one with the form. What helps most is a short piece of code that reproduces the problem,
+   the full error message, and the date and time: the BCRA's API sometimes fails or changes on its own.
 
-> **This guide sets clear expectations for everyone involved with the project so that we can improve it together while creating a welcoming space for everyone to participate.**
+Remove any CUIT/CUIL and personal data before posting.
 
-## :balance_scale: Our Standards
+**Vulnerabilities** are not reported in public issues: see the [security policy](SECURITY.md).
 
-Please review our [Code of Conduct](CODE_OF_CONDUCT.md). It is in effect at all times. We expect it to be honored by everyone who contributes to this project. Acting like an asshole will not be tolerated.
+## Proposing a change
 
-## :thinking: Getting Help
+For a typo or a small fix, open the pull request directly. For anything larger, open an issue first,
+so that the approach is agreed on before you spend time on it.
 
-Before opening an issue, check the [documentation](https://bcra-connector.readthedocs.io/). GitHub issues are for bugs and feature requests, not questions or debugging help.
+The library covers the public APIs of the BCRA. Other data sources are out of scope.
 
-## :lady_beetle: Reporting Issues
+## Development setup
 
-Before [creating an issue](https://help.github.com/en/github/managing-your-work-on-github/creating-an-issue), check if you are using the latest version of the project.
+Python 3.10 or newer.
 
-### :shield: Security Issues
+```bash
+git clone https://github.com/<your-user>/bcra-connector.git
+cd bcra-connector
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev,pandas]"
+pre-commit install
+```
 
-Review our [Security Policy](SECURITY.md). **Do not** file public issues for security vulnerabilities.
+Before pushing, run what CI runs:
 
-### :bug: Bug Reports
+```bash
+pre-commit run --all-files && pytest
+```
 
-Send detailed issue reports when you encounter bugs. A well-written bug report helps us immensely. :v:
+The tests marked `integration` call the live API and do not run by default. If you touch how requests
+are made or responses are parsed, run them too: `pytest -m integration`.
 
-Since you are most likely a developer, **provide a ticket that you would like to receive**.
+## Pull requests
 
-- **Check the documentation** first
-- **Avoid duplicates!** Search existing issues
-- **Use reactions** instead of "+1" comments
-- **Complete the template** fully
-- **Use [GitHub-flavored Markdown](https://help.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax)**
+- One change per pull request, from a branch of your fork to `main`.
+- Fixes and features come with tests.
+- Public functions have type hints and a docstring. `black`, `isort`, `flake8` and `mypy` run in
+  `pre-commit`.
+- Changes that users notice go in `CHANGELOG.md`, under `Unreleased`.
+- The docs are in English and Spanish. A change to a text in `docs/source` needs its translation in
+  `docs/locale/es`, and `README.md` and `README.es.md` change together. If you don't speak Spanish, say
+  so in the pull request and the maintainer will translate it.
+- All the checks have to pass before merging.
 
-## :sparkles: Feature Proposals
+### Commit messages
 
-Feature proposals are welcome! We'll consider all requests but cannot guarantee acceptance. We aim to avoid [feature creep](https://en.wikipedia.org/wiki/Feature_creep).
-
-- **Search first** for similar proposals
-- **Complete the template** thoroughly
-- **Be specific** about implementation details
-
-## :microscope: Issue Triage
-
-Help us by reproducing bug reports and providing additional information on issues. Any assistance in resolving issues is appreciated!
-
-## :rocket: Pull Requests
-
-We **love** pull requests! Before submitting significant changes, open an issue to discuss your proposal.
-
-For accepted PRs, you'll be invited to become a project collaborator with **push access**. :tada:
-
-*All contributions are licensed under the project's license.*
-
-- **Keep it small.** One change per PR
-- **Discuss big changes** first
-- **Write clear code** over clever code
-- **Follow project style**
-- **Add tests**
-- **Update documentation**
-- **Update CHANGELOG**
-- **Target default branch**
-- **Resolve conflicts**
-- **Fix CI failures**
-
-## :pencil2: Commit Guidelines
-
-Follow these [commit message guidelines](https://chris.beams.io/posts/git-commit/):
+A tag, a colon and a short description in the imperative. The body, if needed, explains why:
 
 ```
-[TAG] Concise change description in 50 chars or less
+[fix]: Honour Retry-After on a 503
 
-More detailed explanation if needed. Wrap at 72 characters. Focus
-on WHY this change is being made rather than WHAT was changed.
-
-The code itself shows what changed; use this space to explain
-motivation and context.
-
- - Bullet points welcome
- - Use hyphens or asterisks
+The server asks for a wait that the backoff ignored.
 
 Resolves: #123
-See also: #456
 ```
 
-## :eyes: Review Process
+Tags: `[feature]`, `[fix]`, `[docs]`, `[refactor]`, `[test]`, `[chore]`.
 
-- **Focus on the code**, not the person
-- **Don't take it personally**
-- **Aim for quality**
+## License
 
-## :art: Code Style & Standards
-
-For Python code:
-- Follow PEP 8
-- Use type hints
-- Write clear docstrings
-- Use `black` formatter
-- Use `isort`
-- Pass `mypy` checks
-
-## :scroll: Developer's Certificate
-
-*Developer's Certificate of Origin 1.1*
-
-By contributing, you certify that:
-
-> 1. Your contribution is your original work and you have the right to submit it under the project's license
-> 2. Your contribution is based on previous work under an appropriate open source license
-> 3. The contribution was provided to you by someone who certified 1 or 2
-> 4. You understand this contribution is public and will be maintained indefinitely
-
-## The Contributor's Token :key:
-
-If you've read these guidelines (thank you!), include the ⚡ lightning emoji at the start of your pull requests and issues. You're awesome! :100:
-
----
-*These contributing guidelines are based on the excellent work by Jesse Squires ([@jessesquires](https://github.com/jessesquires)).*
+By contributing you agree that your work is published under the project's [MIT license](../LICENSE), and
+you confirm that you have the right to contribute it.

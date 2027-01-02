@@ -8,12 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **New contributing guide**, written for this project: setup, checks, translations and commit
+  format. The issue forms and the pull request template are simpler, and no longer ask for an
+  emoji in the title (#205).
+
 ## [1.3.2] - 2027-01-02
 
 ### Fixed
-- **Every request to Estadísticas Monetarias failed with a 500.** Since January 2, 2027 that
-  API rejects an `Accept-Language` with a region, and the connector sent `es-AR`. It now sends
-  `es` by default and drops the region of the language passed (`en-US` goes as `en`) (#202).
+- **Every request to Estadísticas Monetarias failed with a 500.** On January 2, 2027, for
+  some hours, that API rejected an `Accept-Language` with a region, and the connector sent
+  `es-AR`. It now sends `es` by default and drops the region of the language passed (`en-US`
+  goes as `en`) (#202).
 - The README no longer offers responses in English: the BCRA answers in Spanish either way.
 
 ## [1.3.1] - 2026-12-27
@@ -560,7 +566,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.7.0] - 2025-12-09
 
-### ⚠️ BREAKING CHANGES
+### BREAKING CHANGES
 
 - **Upgraded Principales Variables API from v3.0 to v4.0**
   - `get_latest_value()` now returns `DetalleMonetaria` (with `fecha` and `valor` fields) instead of `DatosVariable`

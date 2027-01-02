@@ -123,7 +123,6 @@ gh pr create --base main --title "[fix]: ..." --body "..."
 ```
 
 - Base the body on `.github/PULL_REQUEST_TEMPLATE.md` and complete the checklists.
-- Start the body with the ⚡ token required by `CONTRIBUTING.md`.
 - Reference the issue with `Fixes #N`.
 - **One change per PR.** Do not bundle unrelated fixes.
 
@@ -247,7 +246,7 @@ say so.
 | Document | Purpose |
 |----------|---------|
 | [WORKFLOW.md](./WORKFLOW.md) | Full step-by-step SOP and release protocol |
-| [.github/CONTRIBUTING.md](./.github/CONTRIBUTING.md) | Contribution guidelines, commit style, ⚡ token |
+| [.github/CONTRIBUTING.md](./.github/CONTRIBUTING.md) | Contribution guidelines, commit style |
 | [.github/PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md) | Required PR body |
 | [CHANGELOG.md](./CHANGELOG.md) | Version history |
 | [BCRA API Catalog](https://www.bcra.gob.ar/Catalogo/apis.asp) | Upstream API reference |

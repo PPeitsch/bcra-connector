@@ -117,7 +117,6 @@ gh pr create --base main --title "[fix]: ..." --body "..."
 
 - Base the body on `.github/PULL_REQUEST_TEMPLATE.md` and complete the checklists
   honestly. Mark items `n/a` with a reason rather than ticking them falsely.
-- Start the body with the ⚡ token required by `CONTRIBUTING.md`.
 - Reference the issue: `Fixes #N`.
 - **One change per PR.** Do not bundle unrelated fixes.
 

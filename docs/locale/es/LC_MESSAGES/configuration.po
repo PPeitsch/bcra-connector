@@ -79,12 +79,12 @@ msgstr "`\"en\"`: inglés"
 #: ../source/configuration.rst:29
 msgid ""
 "The BCRA may answer in Spanish anyway. A region is dropped (`\"es-AR\"` is "
-"sent as `\"es\"`), because Estadísticas Monetarias answers with an error 500 "
+"sent as `\"es\"`), because Estadísticas Monetarias has answered with an error 500 "
 "to it."
 msgstr ""
 "El BCRA puede responder igual en español. La región se descarta "
-"(`\"es-AR\"` se manda como `\"es\"`), porque Estadísticas Monetarias la "
-"responde con un error 500."
+"(`\"es-AR\"` se manda como `\"es\"`), porque Estadísticas Monetarias llegó a "
+"responderla con un error 500."
 
 #: ../source/configuration.rst:29
 msgid "Example:"
