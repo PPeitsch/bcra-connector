@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.2] - 2027-01-02
+
 ### Fixed
 - **Every request to Estadísticas Monetarias failed with a 500.** Since January 2, 2027 that
   API rejects an `Accept-Language` with a region, and the connector sent `es-AR`. It now sends
@@ -885,6 +887,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Installation guide
 
 
+[1.3.2]: https://github.com/PPeitsch/bcra-connector/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/PPeitsch/bcra-connector/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/PPeitsch/bcra-connector/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/PPeitsch/bcra-connector/compare/v1.2.1...v1.2.2
